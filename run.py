@@ -47,6 +47,16 @@ def parse_args(argv=None):
     )
     selection.add_argument("--include-paid", action="store_true", help="include models that cost money")
     selection.add_argument(
+        "--strict-models",
+        action="store_true",
+        help="fail instead of warning when a requested model is missing",
+    )
+    selection.add_argument(
+        "--explain",
+        action="store_true",
+        help="show why each in-scope model was selected or dropped",
+    )
+    selection.add_argument(
         "--thinking",
         choices=["last", "max", "xhigh", "high", "medium", "low", "minimal", "none"],
         default=None,
@@ -168,12 +178,32 @@ def main(argv=None) -> int:
         patterns = list(task.get("models") or [])
     providers = [p for p in args.provider.split(",") if p.strip()]
 
+    diagnostics: dict = {}
     models = c.select_models(
         scope=args.scope,
         free_only=not args.include_paid,
         patterns=patterns,
         providers=providers,
+        diagnostics=diagnostics,
     )
+
+    warnings = c.explain_patterns(patterns, models, diagnostics)
+    for warning in warnings:
+        print(f"warning: {warning}", file=sys.stderr)
+    if warnings and args.strict_models:
+        print("failing because --strict-models is set", file=sys.stderr)
+        return 2
+
+    if args.explain:
+        chosen = {c.display_name(m) for m in models}
+        rejected = diagnostics.get("rejected", {})
+        print(f"{'model':<46} decision")
+        print("-" * 70)
+        for name in diagnostics.get("catalog", []):
+            decision = "selected" if name in chosen else rejected.get(name, "filtered by pattern")
+            print(f"{name:<46} {decision}")
+        return 0
+
     if args.limit:
         models = models[: args.limit]
     if not models:

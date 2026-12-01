@@ -613,6 +613,39 @@ def test_pick_variant_with_unknown_variant_ids():
     assert c.pick_variant(model, "high") == "other"
 
 
+def test_explain_patterns_reports_a_missing_model():
+    diagnostics = {
+        "catalog": ["opencode/beam-free"],
+        "rejected": {},
+    }
+    warnings = c.explain_patterns(["flint"], [], diagnostics)
+
+    assert len(warnings) == 1
+    assert "not in this catalog" in warnings[0]
+
+
+def test_explain_patterns_reports_why_a_model_was_excluded():
+    diagnostics = {
+        "catalog": ["opencode/beam-free", "opencode/flint-40b-free"],
+        "rejected": {"opencode/flint-40b-free": "paid"},
+    }
+    warnings = c.explain_patterns(["flint"], [], diagnostics)
+
+    assert len(warnings) == 1
+    assert "excluded: paid" in warnings[0]
+
+
+def test_explain_patterns_is_quiet_for_selected_models(make_model):
+    model = make_model()
+    diagnostics = {"catalog": [c.display_name(model)], "rejected": {}}
+
+    assert c.explain_patterns(["deepseek"], [model], diagnostics) == []
+
+
+def test_explain_patterns_without_diagnostics():
+    assert c.explain_patterns(["anything"], [], {}) == []
+
+
 def test_write_bench_config_recovers_from_invalid_json(tmp_path, monkeypatch):
     monkeypatch.setattr(c, "fetch_mcp_names", lambda: [])
     workspace = tmp_path / "ws"

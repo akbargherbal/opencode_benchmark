@@ -402,3 +402,69 @@ def test_task_with_skill_is_announced_in_the_plan(
 
     assert r.main([str(directory), "--dry-run"]) == 0
     assert "skill     frontend" in capsys.readouterr().out
+
+
+# --------------------------------------------------------------------------
+# missing models
+# --------------------------------------------------------------------------
+
+
+def fill_diagnostics(kwargs):
+    diagnostics = kwargs.get("diagnostics")
+    if diagnostics is not None:
+        diagnostics["catalog"] = [
+            "opencode/deepseek-v4.1-flash-free",
+            "opencode/flint-40b-free",
+        ]
+        diagnostics["rejected"] = {"opencode/flint-40b-free": "paid"}
+
+
+def test_missing_requested_model_warns(monkeypatch, capsys, make_task, make_model):
+    directory = make_task(task_json={"models": ["deepseek", "flint", "nosuchmodel"]})
+
+    def fake_select(**kwargs):
+        fill_diagnostics(kwargs)
+        return [make_model()]
+
+    monkeypatch.setattr(c, "select_models", fake_select)
+
+    assert r.main([str(directory), "--list-models"]) == 0
+
+    err = capsys.readouterr().err
+    assert "'flint' excluded: paid" in err
+    assert "'nosuchmodel' is not in this catalog" in err
+
+
+def test_strict_models_turns_a_warning_into_a_failure(
+    monkeypatch, capsys, make_task, make_model
+):
+    directory = make_task(task_json={"models": ["flint"]})
+
+    def fake_select(**kwargs):
+        fill_diagnostics(kwargs)
+        return [make_model()]
+
+    monkeypatch.setattr(c, "select_models", fake_select)
+
+    assert r.main([str(directory), "--list-models", "--strict-models"]) == 2
+    assert "--strict-models" in capsys.readouterr().err
+
+
+def test_explain_lists_the_reason_for_each_model(
+    monkeypatch, capsys, make_task, make_model
+):
+    directory = make_task(task_json={"models": ["deepseek"]})
+
+    def fake_select(**kwargs):
+        fill_diagnostics(kwargs)
+        return [make_model()]
+
+    monkeypatch.setattr(c, "select_models", fake_select)
+
+    assert r.main([str(directory), "--explain"]) == 0
+
+    out = capsys.readouterr().out
+    assert "opencode/deepseek-v4.1-flash-free" in out
+    assert "selected" in out
+    assert "opencode/flint-40b-free" in out
+    assert "paid" in out

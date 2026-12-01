@@ -86,6 +86,7 @@ def select_models(
     require_tools: bool = True,
     patterns: list[str] | None = None,
     providers: list[str] | None = None,
+    diagnostics: dict | None = None,
 ) -> list[dict]:
     models = []
     catalog = fetch_models()
@@ -97,20 +98,32 @@ def select_models(
             "the model catalog came back empty twice.\n"
             "  check `opencode service status` and retry."
         )
+
+    # Every model in scope, and why each was dropped, so a missing model can be
+    # explained instead of silently disappearing from the run.
+    in_scope: list[dict] = []
+    rejected: dict[str, str] = {}
     for m in catalog:
-        if m.get("enabled") is False:
-            continue
-        if m.get("status") != "active":
-            continue
-        if m.get("type") != "chat":
-            continue
-        if free_only and not is_free(m):
-            continue
         if scope == "opencode" and m.get("providerID") != "opencode":
             continue
-        if require_tools and not (m.get("capabilities") or {}).get("tools"):
-            continue
-        models.append(m)
+        in_scope.append(m)
+        name = display_name(m)
+        if m.get("enabled") is False:
+            rejected[name] = "disabled"
+        elif m.get("status") != "active":
+            rejected[name] = f"status={m.get('status')}"
+        elif m.get("type") != "chat":
+            rejected[name] = f"type={m.get('type')}"
+        elif free_only and not is_free(m):
+            rejected[name] = "paid"
+        elif require_tools and not (m.get("capabilities") or {}).get("tools"):
+            rejected[name] = "no tools"
+        else:
+            models.append(m)
+
+    if diagnostics is not None:
+        diagnostics["catalog"] = [display_name(m) for m in in_scope]
+        diagnostics["rejected"] = rejected
 
     if providers:
         wanted_providers = {p.strip().lower() for p in providers if p.strip()}
@@ -126,6 +139,28 @@ def select_models(
 
     models.sort(key=lambda m: f"{m['providerID']}/{m['id']}")
     return models
+
+
+def explain_patterns(patterns: list[str], selected: list[dict], diagnostics: dict) -> list[str]:
+    """Return one warning per requested pattern that produced no model."""
+    catalog = diagnostics.get("catalog")
+    if catalog is None:
+        return []
+
+    chosen = {display_name(m) for m in selected}
+    rejected = diagnostics.get("rejected", {})
+    warnings = []
+    for pattern in patterns:
+        needle = pattern.strip().lower()
+        if not needle:
+            continue
+        hits = [name for name in catalog if needle in name.lower()]
+        if not hits:
+            warnings.append(f"{pattern!r} is not in this catalog ({len(catalog)} model(s) in scope)")
+        elif not (set(hits) & chosen):
+            reasons = sorted({rejected.get(name, "filtered out") for name in hits})
+            warnings.append(f"{pattern!r} excluded: {', '.join(reasons)}")
+    return warnings
 
 
 def pick_variant(model: dict, requested: str = "last") -> str | None:

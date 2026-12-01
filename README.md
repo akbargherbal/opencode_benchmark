@@ -74,6 +74,8 @@ python bench/run.py frontend --models deepseek,gemini   # subset by substring
 python bench/run.py frontend --limit 3                  # just the first three
 python bench/run.py frontend --include-paid             # don't filter on price
 python bench/run.py frontend --list-models              # preview, run nothing
+python bench/run.py frontend --explain                  # why each model is in or out
+python bench/run.py frontend --strict-models            # fail if one is missing
 ```
 
 Model selection, in order of precedence:
@@ -98,6 +100,19 @@ Variants come from the live catalog (`GET /api/model`), never hardcoded. A model
 that declares `high` gets `#high`; one that declares nothing is called bare.
 Three of the free models currently offer no variants, so they run at their
 default regardless.
+
+The catalog differs between machines and accounts, so a requested model can be
+absent on one host and present on another. When a `"models"` entry matches
+nothing — or matches a model that was filtered out as paid, disabled, or
+without tools — the run prints a warning rather than silently dropping it:
+
+```
+warning: 'flint' excluded: paid
+warning: 'nosuchmodel' is not in this catalog (11 model(s) in scope)
+```
+
+`--strict-models` turns that into exit 2, and `--explain` prints the decision
+for every in-scope model.
 
 Per-task defaults live in `task.json`:
 
