@@ -247,40 +247,89 @@ def test_run_ids_do_not_collide_within_the_same_second(
 def captured_run(monkeypatch):
     captured = {}
 
-    def fake_run_streaming(cmd, cwd, stdout_path, stderr_path, timeout, env=None):
-        captured.update(cmd=cmd, cwd=Path(cwd), env=env, timeout=timeout)
-        Path(stdout_path).write_text('{"type":"step_start","sessionID":"ses_abc"}\n')
-        return 0, 1.2, False
+    def fake_create(directory, title, agent, model, variant=None, permissions=None):
+        captured.update(
+            directory=Path(directory),
+            title=title,
+            agent=agent,
+            model=model,
+            variant=variant,
+            permissions=permissions,
+        )
+        return {"id": "ses_abc"}
 
-    monkeypatch.setattr(c, "run_streaming", fake_run_streaming)
+    def fake_prompt(session_id, text):
+        captured.update(session_id=session_id, prompt=text)
+
+    def fake_wait(session_id, timeout):
+        captured["timeout"] = timeout
+        return False
+
+    def fake_tree(session_id):
+        captured["exported"] = session_id
+        return {
+            "info": {"id": session_id},
+            "messages": [
+                {"type": "user", "text": captured.get("prompt", "")},
+                {
+                    "type": "assistant",
+                    "content": [
+                        {"type": "reasoning", "text": "thinking"},
+                        {"type": "text", "text": "done"},
+                    ],
+                },
+                {"type": "idle", "outcome": "succeeded"},
+            ],
+            "children": [
+                {"info": {"id": "ses_kid"}, "messages": [], "children": []},
+            ],
+        }
+
+    monkeypatch.setattr(r.api, "create_session", fake_create)
+    monkeypatch.setattr(r.api, "prompt", fake_prompt)
+    monkeypatch.setattr(r.api, "wait", fake_wait)
+    monkeypatch.setattr(r.api, "export_tree", fake_tree)
     monkeypatch.setattr(c, "fetch_mcp_names", lambda: ["browse"])
     return captured
 
 
-def test_run_one_sets_pwd_to_the_workspace(monkeypatch, tmp_path, make_task, make_model, captured_run):
+def test_run_one_creates_the_session_in_the_workspace(
+    tmp_path, make_task, make_model, captured_run
+):
     task = c.load_task(str(make_task(seed={"a.txt": "x"})))
     model = make_model()
 
     result = r.run_one(task, model, "high", tmp_path / "run")
 
-    assert captured_run["env"]["PWD"] == str(captured_run["cwd"])
-    assert captured_run["cwd"].name == "workspace"
-    assert "opencode-deepseek-v4.1-flash-free--high" in str(captured_run["cwd"])
+    assert captured_run["directory"].name == "workspace"
+    assert "opencode-deepseek-v4.1-flash-free--high" in str(captured_run["directory"])
+    assert captured_run["session_id"] == "ses_abc"
+    assert captured_run["exported"] == "ses_abc"
     assert result["session_id"] == "ses_abc"
-    assert (captured_run["cwd"].parent / "result.json").exists()
+    assert result["exit_code"] == 0
+
+    model_dir = captured_run["directory"].parent
+    assert (model_dir / "result.json").exists()
+    root = json.loads((model_dir / "export.json").read_text())
+    assert root["info"]["id"] == "ses_abc"
+    assert "children" not in root
+    tree = json.loads((model_dir / "tree.json").read_text())
+    assert tree["children"][0]["info"]["id"] == "ses_kid"
+    assert (model_dir / "events.jsonl").read_text().strip()
 
 
-def test_run_one_uses_expected_cli_flags(tmp_path, make_task, make_model, captured_run):
+def test_run_one_uses_the_expected_session_settings(
+    tmp_path, make_task, make_model, captured_run
+):
     task = c.load_task(str(make_task()))
     r.run_one(task, make_model(), "high", tmp_path / "run")
 
-    cmd = captured_run["cmd"]
-    assert cmd[:2] == [c.bench_bin(), "run"]
-    assert cmd[cmd.index("--model") + 1] == "opencode/deepseek-v4.1-flash-free#high"
-    assert cmd[cmd.index("--agent") + 1] == "build"
-    assert "--auto" in cmd
-    assert "--archived" in cmd
-    assert cmd[cmd.index("--format") + 1] == "json"
+    assert captured_run["agent"] == "build"
+    assert captured_run["model"]["id"] == "deepseek-v4.1-flash-free"
+    assert captured_run["variant"] == "high"
+    # The allow-all ruleset is the default inside create_session.
+    assert captured_run["permissions"] is None
+    assert captured_run["title"] == "demo | opencode/deepseek-v4.1-flash-free | high"
 
 
 def test_run_one_sends_the_announced_prompt(tmp_path, make_task, make_model, captured_run):
@@ -289,7 +338,7 @@ def test_run_one_sends_the_announced_prompt(tmp_path, make_task, make_model, cap
 
     r.run_one(task, make_model(), "high", tmp_path / "run")
 
-    prompt = captured_run["cmd"][2]
+    prompt = captured_run["prompt"]
     assert prompt.startswith("The skill `frontend` is installed")
     assert prompt.endswith("# Build it\n")
 
@@ -307,18 +356,17 @@ def test_run_one_grades_when_not_timed_out(monkeypatch, tmp_path, make_task, mak
 
     result = r.run_one(task, make_model(), "high", tmp_path / "run")
     assert result["grade"]["passed"] is True
-    assert called["workspace"] == captured_run["cwd"]
+    assert called["workspace"] == captured_run["directory"]
 
 
 def test_run_one_skips_grading_on_timeout(monkeypatch, tmp_path, make_task, make_model):
     directory = make_task(task_json={"grade": {"command": ["true"], "copy": []}})
     task = c.load_task(str(directory))
     monkeypatch.setattr(c, "fetch_mcp_names", lambda: [])
-    monkeypatch.setattr(
-        c,
-        "run_streaming",
-        lambda *a, **k: (9, 0.5, True),
-    )
+    monkeypatch.setattr(r.api, "create_session", lambda *a, **k: {"id": "ses_slow"})
+    monkeypatch.setattr(r.api, "prompt", lambda *a, **k: {})
+    monkeypatch.setattr(r.api, "wait", lambda *a, **k: True)
+    monkeypatch.setattr(r.api, "export_tree", lambda *a, **k: {"info": {}, "messages": [], "children": []})
     monkeypatch.setattr(c, "grade", lambda *a: pytest.fail("grader should not run"))
 
     result = r.run_one(task, make_model(), None, tmp_path / "run")

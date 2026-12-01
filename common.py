@@ -1,7 +1,8 @@
 """Shared helpers for the OpenCode model benchmark harness.
 
-Everything here is deliberately stdlib-only and drives the `opencode` CLI as a
-subprocess. No server, no SDK, no database access.
+Everything here is deliberately stdlib-only.  Calls to OpenCode go through its
+CLI (`opencode api ...`), which is the supported client for the background
+service; the backend itself lives in bench/api.py.
 """
 
 from __future__ import annotations
@@ -10,7 +11,6 @@ import json
 import os
 import re
 import shutil
-import signal
 import subprocess
 import time
 from pathlib import Path
@@ -400,79 +400,8 @@ def changed_files(workspace: Path) -> list[str]:
 
 
 # --------------------------------------------------------------------------
-# process execution
+# grading
 # --------------------------------------------------------------------------
-
-
-def _terminate(process: subprocess.Popen, grace: float = 10.0) -> None:
-    try:
-        os.killpg(os.getpgid(process.pid), signal.SIGTERM)
-    except ProcessLookupError:
-        return
-    deadline = time.time() + grace
-    while time.time() < deadline and process.poll() is None:
-        time.sleep(0.2)
-    if process.poll() is None:
-        try:
-            os.killpg(os.getpgid(process.pid), signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-
-
-def run_streaming(cmd, cwd, stdout_path, stderr_path, timeout, env=None, grace=10.0):
-    """Run a command, streaming output to files, and hard-kill its process group."""
-    started = time.time()
-    timed_out = False
-    with open(stdout_path, "w") as out, open(stderr_path, "w") as err:
-        process = subprocess.Popen(
-            cmd,
-            cwd=str(cwd),
-            stdout=out,
-            stderr=err,
-            env=env,
-            text=True,
-            start_new_session=True,
-        )
-        try:
-            code = process.wait(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            timed_out = True
-            _terminate(process, grace=grace)
-            code = process.wait()
-    return code, round(time.time() - started, 1), timed_out
-
-
-def parse_session_id(events_path: Path) -> str | None:
-    if not events_path.exists():
-        return None
-    with open(events_path) as handle:
-        for line in handle:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                event = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            session_id = event.get("sessionID")
-            if session_id:
-                return session_id
-    return None
-
-
-# --------------------------------------------------------------------------
-# export + grading
-# --------------------------------------------------------------------------
-
-
-def export_session(session_id: str, cwd: Path) -> dict | None:
-    proc = call([bench_bin(), "session", "export", session_id], cwd=cwd, timeout=300)
-    if proc.returncode != 0:
-        return None
-    try:
-        return json.loads(proc.stdout)
-    except json.JSONDecodeError:
-        return None
 
 
 def grade(task: dict, workspace: Path) -> dict | None:

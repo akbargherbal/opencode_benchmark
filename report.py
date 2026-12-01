@@ -5,8 +5,9 @@
     python bench/report.py 20261201-141500-fix-bug
     python bench/report.py --transcript deepseek
 
-Exports every session through `opencode session export`, so the numbers come
-from OpenCode's own record rather than from parsing stdout.
+Reads each session back from the OpenCode server (`session.export`), falling
+back to its database, so the numbers and the transcript come from OpenCode's
+own record rather than from parsing stdout.
 """
 
 from __future__ import annotations
@@ -15,9 +16,10 @@ import argparse
 import csv
 import json
 import sys
-from pathlib import Path
 
+import api
 import common as c
+import sessiondb
 
 COLUMNS = [
     ("model", "model"),
@@ -29,6 +31,8 @@ COLUMNS = [
     ("steps", "steps"),
     ("tools", "tools"),
     ("tool_failures", "fails"),
+    ("sessions", "sess"),
+    ("compactions", "compact"),
     ("tokens_in", "in tok"),
     ("tokens_out", "out tok"),
     ("cost_usd", "cost"),
@@ -36,9 +40,17 @@ COLUMNS = [
 ]
 
 
+def walk(export: dict):
+    """Yield a session and its subagent sessions."""
+    yield export
+    for child in export.get("children") or []:
+        yield from walk(child)
+
+
 def summarise(export: dict | None, result: dict) -> dict:
     info = (export or {}).get("info") or {}
-    messages = (export or {}).get("messages") or []
+    nodes = list(walk(export)) if export else []
+    messages = [m for node in nodes for m in (node.get("messages") or [])]
 
     created = (info.get("time") or {}).get("created")
     updated = (info.get("time") or {}).get("updated")
@@ -48,9 +60,12 @@ def summarise(export: dict | None, result: dict) -> dict:
         else result.get("duration_s")
     )
 
-    steps = tools = tool_failures = 0
+    steps = tools = tool_failures = compactions = 0
     ttft = None
     for message in messages:
+        if message.get("type") == "compaction":
+            compactions += 1
+            continue
         if message.get("type") != "assistant":
             continue
         steps += 1
@@ -63,7 +78,10 @@ def summarise(export: dict | None, result: dict) -> dict:
                 if (part.get("state") or {}).get("status") == "error":
                     tool_failures += 1
 
-    tokens = info.get("tokens") or {}
+    tokens_in = sum(((n.get("info") or {}).get("tokens") or {}).get("input", 0) for n in nodes)
+    tokens_out = sum(((n.get("info") or {}).get("tokens") or {}).get("output", 0) for n in nodes)
+    cost = sum(float((n.get("info") or {}).get("cost") or 0.0) for n in nodes)
+
     grade = result.get("grade")
     return {
         "model": result["model"],
@@ -75,9 +93,11 @@ def summarise(export: dict | None, result: dict) -> dict:
         "steps": steps,
         "tools": tools,
         "tool_failures": tool_failures,
-        "tokens_in": tokens.get("input", 0),
-        "tokens_out": tokens.get("output", 0),
-        "cost_usd": round(float(info.get("cost") or 0.0), 4),
+        "sessions": len(nodes),
+        "compactions": compactions,
+        "tokens_in": tokens_in,
+        "tokens_out": tokens_out,
+        "cost_usd": round(cost, 4),
         "files_changed": len(result.get("files_changed") or []),
         "session_id": result.get("session_id"),
     }
@@ -112,24 +132,15 @@ def render_table(rows: list[dict]) -> str:
 
 
 def render_transcript(export: dict) -> str:
-    chunks = []
-    for message in export.get("messages") or []:
-        kind = message.get("type")
-        if kind == "user":
-            chunks.append(f"### user\n\n{message.get('text', '')}")
-        elif kind == "assistant":
-            parts = []
-            for part in message.get("content") or []:
-                ptype = part.get("type")
-                if ptype == "text":
-                    parts.append(part.get("text", ""))
-                elif ptype == "reasoning":
-                    parts.append(f"> reasoning: {part.get('text', '')[:400]}")
-                elif ptype == "tool":
-                    state = (part.get("state") or {}).get("status", "?")
-                    parts.append(f"[tool {part.get('name')} -> {state}]")
-            chunks.append("### assistant\n\n" + "\n\n".join(p for p in parts if p))
-    return "\n\n".join(chunks)
+    return sessiondb.render(export)
+
+
+def fetch_export(session_id: str) -> dict | None:
+    """Ask the server for the chat tree; fall back to its database."""
+    try:
+        return api.export_tree(session_id)
+    except api.ApiError:
+        return sessiondb.load_session_tree(session_id)
 
 
 def main(argv=None) -> int:
@@ -151,13 +162,18 @@ def main(argv=None) -> int:
         result = json.loads((subject / "result.json").read_text())
         export = None
         cache = subject / "export.json"
-        if cache.exists():
+        tree = subject / "tree.json"
+        if tree.exists():
+            export = json.loads(tree.read_text())
+        elif cache.exists():
             export = json.loads(cache.read_text())
         elif result.get("session_id") and not args.no_export:
-            workspace = Path(result["workspace"])
-            export = c.export_session(result["session_id"], workspace)
+            export = fetch_export(result["session_id"])
             if export:
-                cache.write_text(json.dumps(export, indent=2) + "\n")
+                root = {key: value for key, value in export.items() if key != "children"}
+                cache.write_text(json.dumps(root, indent=2) + "\n")
+                if export.get("children"):
+                    tree.write_text(json.dumps(export, indent=2) + "\n")
         exports[subject.name] = export
         rows.append(summarise(export, result))
 

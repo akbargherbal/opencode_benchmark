@@ -13,13 +13,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
+import api
 import common as c
 
 
@@ -86,6 +86,36 @@ def parse_args(argv=None):
 # --------------------------------------------------------------------------
 
 
+def write_event_log(path: Path, export: dict) -> None:
+    """Flatten the server's chat into the JSONL log the run directory keeps."""
+    with open(path, "w") as handle:
+        for node in walk(export):
+            session_id = (node.get("info") or {}).get("id")
+            for message in node.get("messages") or []:
+                for part in message.get("content") or []:
+                    record = {
+                        "type": part.get("type"),
+                        "sessionID": session_id,
+                        "messageID": message.get("id"),
+                        "part": part,
+                    }
+                    handle.write(json.dumps(record) + "\n")
+                if message.get("type") in ("user", "idle", "compaction"):
+                    record = {
+                        "type": message["type"],
+                        "sessionID": session_id,
+                        "message": message,
+                    }
+                    handle.write(json.dumps(record) + "\n")
+
+
+def walk(export: dict):
+    """Yield a session and every subagent session below it."""
+    yield export
+    for child in export.get("children") or []:
+        yield from walk(child)
+
+
 def run_one(task: dict, model: dict, variant: str | None, run_dir: Path) -> dict:
     spec = c.model_spec(model, variant)
     name = c.display_name(model)
@@ -95,47 +125,53 @@ def run_one(task: dict, model: dict, variant: str | None, run_dir: Path) -> dict
     title = f"{task['name']} | {name} | {variant or 'default'}"
     events_path = model_dir / "events.jsonl"
     stderr_path = model_dir / "stderr.log"
+    export_path = model_dir / "export.json"
 
-    cmd = [
-        c.bench_bin(),
-        "run",
-        task["_prompt_with_skills"],
-        "--model",
-        spec,
-        "--agent",
-        task["agent"],
-        "--title",
-        title,
-        "--format",
-        "json",
-        "--auto",
-        "--archived",
-    ]
+    # The backend is the OpenCode service, not a child process.  The workspace
+    # is part of the session, so there is no PWD to line up and no stdout to
+    # parse.
+    started_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    clock = time.time()
+    session_id = None
+    timed_out = False
+    error = None
+    export = None
+    try:
+        session = api.create_session(workspace, title, task["agent"], model, variant)
+        session_id = session["id"]
+        api.prompt(session_id, task["_prompt_with_skills"])
+        timed_out = api.wait(session_id, task["timeout_seconds"])
+    except api.ApiError as exc:
+        error = str(exc)
+    finally:
+        if session_id:
+            try:
+                export = api.export_tree(session_id)
+            except api.ApiError as exc:
+                error = error or str(exc)
 
-    # OpenCode resolves the session location from PWD, not from the process
-    # cwd. Without this the model would be handed the parent project instead of
-    # its own workspace.
-    env = dict(os.environ)
-    env["PWD"] = str(workspace)
-    env.setdefault("OPENCODE_LOG_LEVEL", "warning")
+    duration = round(time.time() - clock, 1)
 
-    code, duration, timed_out = c.run_streaming(
-        cmd, workspace, events_path, stderr_path, task["timeout_seconds"], env=env
-    )
+    if export:
+        root = {key: value for key, value in export.items() if key != "children"}
+        export_path.write_text(json.dumps(root, indent=2) + "\n")
+        (model_dir / "tree.json").write_text(json.dumps(export, indent=2) + "\n")
+        write_event_log(events_path, export)
+    stderr_path.write_text(error + "\n" if error else "")
 
     result = {
         "model": name,
         "spec": spec,
         "variant": variant or "default",
         "title": title,
-        "session_id": c.parse_session_id(events_path),
-        "exit_code": code,
+        "session_id": session_id,
+        "exit_code": 1 if error else 0,
         "duration_s": duration,
         "timed_out": timed_out,
         "workspace": str(workspace),
         "events": str(events_path),
         "stderr": str(stderr_path),
-        "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "started_at": started_at,
         "grade": None,
     }
 

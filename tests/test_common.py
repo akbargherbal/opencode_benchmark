@@ -373,92 +373,6 @@ def test_init_git_is_idempotent(tmp_path):
 
 
 # --------------------------------------------------------------------------
-# event parsing and export
-# --------------------------------------------------------------------------
-
-
-def test_parse_session_id(tmp_path):
-    events = tmp_path / "events.jsonl"
-    events.write_text('not json\n{"type":"step_start","sessionID":"ses_1"}\n')
-    assert c.parse_session_id(events) == "ses_1"
-
-    events.write_text('{"type":"step_start"}\n')
-    assert c.parse_session_id(events) is None
-    assert c.parse_session_id(tmp_path / "missing.jsonl") is None
-
-
-def test_export_session_success_and_failure(monkeypatch, tmp_path):
-    payload = {"info": {"id": "ses_1"}, "messages": []}
-    monkeypatch.setattr(
-        c,
-        "call",
-        lambda *a, **k: subprocess.CompletedProcess([], 0, stdout=json.dumps(payload), stderr=""),
-    )
-    assert c.export_session("ses_1", tmp_path) == payload
-
-    monkeypatch.setattr(
-        c,
-        "call",
-        lambda *a, **k: subprocess.CompletedProcess([], 1, stdout="", stderr="boom"),
-    )
-    assert c.export_session("ses_1", tmp_path) is None
-
-    monkeypatch.setattr(
-        c,
-        "call",
-        lambda *a, **k: subprocess.CompletedProcess([], 0, stdout="not json", stderr=""),
-    )
-    assert c.export_session("ses_1", tmp_path) is None
-
-
-# --------------------------------------------------------------------------
-# process control
-# --------------------------------------------------------------------------
-
-
-def test_run_streaming_captures_output(tmp_path):
-    out = tmp_path / "out.txt"
-    err = tmp_path / "err.txt"
-
-    code, duration, timed_out = c.run_streaming(["bash", "-c", "echo hello"], tmp_path, out, err, 10)
-
-    assert (code, timed_out) == (0, False)
-    assert out.read_text() == "hello\n"
-    assert duration >= 0
-
-
-def test_run_streaming_hard_kills_on_timeout(tmp_path):
-    out = tmp_path / "out.txt"
-    err = tmp_path / "err.txt"
-
-    code, duration, timed_out = c.run_streaming(["sleep", "30"], tmp_path, out, err, 0.4)
-
-    assert timed_out is True
-    assert code != 0
-    assert duration < 15
-
-
-def test_run_streaming_sigkills_a_process_that_ignores_sigterm(tmp_path):
-    out = tmp_path / "out.txt"
-    err = tmp_path / "err.txt"
-    stubborn = "trap '' TERM; while true; do sleep 1; done"
-
-    code, duration, timed_out = c.run_streaming(
-        ["bash", "-c", stubborn], tmp_path, out, err, 0.3, grace=0.3
-    )
-
-    assert timed_out is True
-    assert duration < 10
-
-
-def test_terminate_ignores_an_already_dead_process():
-    class Dead:
-        pid = 999_999
-
-    c._terminate(Dead())  # must not raise
-
-
-# --------------------------------------------------------------------------
 # grading
 # --------------------------------------------------------------------------
 
@@ -675,12 +589,6 @@ def test_changed_files_returns_empty_on_git_error(tmp_path, monkeypatch):
 
     monkeypatch.setattr(c, "call", boom)
     assert c.changed_files(tmp_path) == []
-
-
-def test_parse_session_id_skips_blank_lines(tmp_path):
-    events = tmp_path / "events.jsonl"
-    events.write_text("\n\n  \n{\"sessionID\":\"ses_9\"}\n")
-    assert c.parse_session_id(events) == "ses_9"
 
 
 def test_grade_accepts_string_copy_entries(tmp_path, make_task):

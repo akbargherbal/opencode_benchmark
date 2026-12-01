@@ -170,20 +170,41 @@ python bench/report.py
 python bench/report.py --transcript deepseek
 ```
 
+Want to see how a model actually worked instead of just its scorecard? The
+transcript view reads the same record the TUI renders — reasoning, every tool
+call with its input and output:
+
 ```
-                            model  variant  grade    outcome  dur s  ttft s  steps  tools  fails  in tok  out tok    cost  files
----------------------------------  -------  -----  ---------  -----  ------  -----  -----  -----  ------  -------  ------  -----
-opencode/deepseek-v4.1-flash-free     high   PASS  succeeded   21.6     3.9      4      5      0    8583      623  $0.00      1
-             opencode/iceman-free  default   PASS  succeeded   38.1     3.2      4      6      0    5720      313  $0.00      1
+python bench/sessiondb.py --title deepseek     # newest matching chat
+python bench/sessiondb.py --here               # chats in this directory
+python bench/sessiondb.py --follow ses_abc123  # watch one run live
+```
+
+`sessiondb.py` reads OpenCode's own SQLite database (`session_v2`,
+`session_message`, `session_part`), read-only. It works offline, and for old
+sessions whose parts were never migrated it falls back to the legacy
+`message` / `part` tables.
+
+```
+                            model  variant  grade    outcome  dur s  ttft s  steps  tools  fails  sess  compact  in tok  out tok    cost  files
+---------------------------------  -------  -----  ---------  -----  ------  -----  -----  -----  ----  -------  ------  -------  ------  -----
+opencode/deepseek-v4.1-flash-free     high   PASS  succeeded   21.6     3.9      4      5      0     1        0    8583      623  $0.00      1
+             opencode/iceman-free  default   PASS  succeeded   38.1     3.2      4      6      0     1        0    5720      313  $0.00      1
 ```
 
 - `grade` — PASS/FAIL from the grader
 - `outcome` — `succeeded` / `failed` / `interrupted`, from the session record
 - `dur s`, `ttft s` — wall time, time to first token
 - `steps`, `tools`, `fails` — assistant turns, tool calls, tool calls that errored
+- `sess`, `compact` — sessions in the tree (root + subagents), context compactions
 - `files` — files changed against the seed commit
 
 `report.md`, `report.json` and `report.csv` land in the run directory.
+
+The scorecard counts the whole session tree. If OpenCode delegated to subagents,
+their turns, tools and tokens are included in the totals (`sess` > 1), and each
+context compaction shows up in `compact`. Nothing about the agent loop is
+re-implemented here: the harness only reads what OpenCode recorded.
 
 ## Where runs live
 
@@ -192,10 +213,11 @@ opencode/deepseek-v4.1-flash-free     high   PASS  succeeded   21.6     3.9     
     manifest.json          # models, variants, effective prompt, version
     opencode-<model>--<variant>/
         workspace/         # that model's isolated copy
-        events.jsonl       # raw event stream
-        stderr.log
-        result.json        # exit code, duration, grade, changed files
-        export.json        # full transcript, written by report.py
+        events.jsonl       # the chat flattened to one JSON object per part
+        stderr.log         # API errors, if any
+        result.json        # session id, duration, grade, changed files
+        export.json        # the session as the server returned it
+        tree.json          # root + subagent sessions, when there were any
 ```
 
 One directory per model *and* thinking level (`...free--high`, `...free--max`),
@@ -213,21 +235,30 @@ For each model:
 3. writes a workspace-local `opencode.json` that disables inherited MCP servers
    and denies access outside the workspace
 4. `git init` + one `seed` commit, so the diff is attributable
-5. runs `opencode run "<task.md>" --model <spec> --auto --archived --format json`
-6. records the session id, then restores grader files and grades
+5. creates a session with `POST /api/session`, passing the workspace as
+   `location`, the model and the agent
+6. sends the prompt with `POST /api/session/{id}/prompt` and blocks on
+   `POST /api/experimental/session/{id}/wait`
+7. reads the finished chat from
+   `GET /api/experimental/session/{id}/export` plus any subagent sessions,
+   then restores grader files and grades
+
+That is the same API the TUI and `opencode run` use — the harness is a client of
+the background service, not a wrapper around a child process. There is no
+stdout to parse and no `PWD` to line up: the workspace travels in the session.
+A timed-out run is stopped with `POST /api/session/{id}/interrupt`.
+
+Sessions are created archived, so they stay out of the TUI picker and out of
+other projects' session lists, but remain readable by id. The permission
+ruleset asks for allow-all, which is what `--auto` does; configured `deny` rules
+still win, so the workspace guard rails hold.
 
 Runs are **sequential** (`--jobs 1`). One session at a time keeps the shared
 background service responsive, so you can keep using the TUI during a sweep.
 `--jobs 2` exists if you want it and accept the contention.
 
-Sessions are created with `--archived`, so they stay out of `opencode session
-list` and the TUI picker, but remain exportable by id.
-
-Two details that matter. OpenCode resolves a session's location from the `PWD`
-environment variable rather than the process cwd, so the harness sets `PWD` to
-the workspace — otherwise a model is handed the parent project instead of its
-own copy. And runs live outside the project tree so a workspace never inherits
-an ancestor `opencode.json` or git repo.
+Runs live outside the project tree so a workspace never inherits an ancestor
+`opencode.json` or git repo.
 
 ## Tests
 
@@ -235,19 +266,13 @@ an ancestor `opencode.json` or git repo.
 cd bench && python3 -m pytest
 ```
 
-111 tests, ~2 seconds, no network and no model calls: the `opencode` CLI is
-stubbed at the `common.call` boundary and sessions are synthetic fixtures. The
-timeout killer is exercised against real processes, including one that ignores
-`SIGTERM`.
+135 tests, a few seconds, no network and no model calls: the server, the
+subprocess boundary and the database are all stubbed.
 
 ```sh
 cd bench && coverage run --source=. --omit='tests/*,conftest.py' -m pytest
 coverage report -m
 ```
-
-99% statement coverage. What is left is the three `__main__` guards and one
-race branch in the timeout killer (process exits between the poll and the
-`SIGKILL`).
 
 Layout: `tests/test_common.py` (discovery, variants, task loading, workspace
 prep, process control, grading), `test_run.py` (planning, CLI overrides,
@@ -256,9 +281,9 @@ report files), `test_new.py` (scaffolding).
 
 ## Safety
 
-`--auto` auto-approves everything not explicitly denied, and these are models of
-unknown quality running unattended. The workspace config is a guard rail, not a
-sandbox. For anything you would not run on your own machine, run the sweep in a
+`--auto`-style sessions auto-approve everything not explicitly denied, and these
+are models of unknown quality running unattended. The workspace config is a
+guard rail, not a sandbox. For anything you would not run on your own machine, run the sweep in a
 container with only the task directory mounted.
 
 ## Limitations

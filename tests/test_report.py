@@ -116,10 +116,44 @@ def test_render_table_includes_rows_and_handles_missing_values():
 def test_render_transcript():
     text = rp.render_transcript(export_payload())
 
-    assert "### user" in text
+    assert "## user" in text
     assert "hi" in text
-    assert "[tool shell -> error]" in text
+    assert "### tool · shell · error" in text
     assert "done" in text
+
+
+def test_summarise_includes_subagents_and_compaction():
+    payload = export_payload()
+    payload["messages"].append(
+        {"type": "compaction", "reason": "auto", "status": "completed", "summary": "so far"}
+    )
+    payload["children"] = [
+        {
+            "info": {
+                "id": "ses_kid",
+                "cost": 0.25,
+                "tokens": {"input": 50, "output": 10},
+                "time": {"created": 3000, "updated": 4000},
+            },
+            "messages": [
+                {
+                    "type": "assistant",
+                    "content": [{"type": "tool", "name": "read", "state": {"status": "completed"}}],
+                }
+            ],
+            "children": [],
+        }
+    ]
+
+    row = rp.summarise(payload, result_payload())
+
+    assert row["sessions"] == 2
+    assert row["compactions"] == 1
+    assert row["steps"] == 3
+    assert row["tools"] == 3
+    assert row["tokens_in"] == 150
+    assert row["tokens_out"] == 30
+    assert row["cost_usd"] == 0.25
 
 
 def build_run(tmp_path, passed=True, write_export=True):
@@ -180,7 +214,7 @@ def test_main_without_results(tmp_path, capsys):
 
 def test_main_handles_missing_export(tmp_path, monkeypatch, capsys):
     run = build_run(tmp_path, write_export=False)
-    monkeypatch.setattr(rp.c, "export_session", lambda *a: None)
+    monkeypatch.setattr(rp, "fetch_export", lambda *a: None)
 
     assert rp.main([str(run)]) == 0
     assert "?" in capsys.readouterr().out
@@ -188,7 +222,7 @@ def test_main_handles_missing_export(tmp_path, monkeypatch, capsys):
 
 def test_main_caches_a_fetched_export(tmp_path, monkeypatch):
     run = build_run(tmp_path, write_export=False)
-    monkeypatch.setattr(rp.c, "export_session", lambda session_id, workspace: export_payload())
+    monkeypatch.setattr(rp, "fetch_export", lambda session_id: export_payload())
 
     assert rp.main([str(run)]) == 0
 
