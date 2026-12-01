@@ -1,6 +1,12 @@
 {
   "name": "abc-writer",
   "thinking": "high",
+  "models": [
+    "opencode/deepseek-v4.1-flash-free",
+    "opencode/beam-free",
+    "opencode/tidepool-alpha-free",
+    "opencode/seaglass-alpha-free"
+  ],
   "timeout_seconds": 1800,
   "agent": "build",
   "allow_external": false,
