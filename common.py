@@ -23,6 +23,10 @@ RUNS_DIR = Path(os.environ.get("OPENCODE_BENCH_RUNS", "~/.local/share/opencode-b
 # thinking level onto whatever a model actually offers.
 VARIANT_ORDER = ["none", "minimal", "low", "medium", "high", "xhigh", "max", "thinking"]
 
+# The catalog endpoint occasionally answers with an empty list while the
+# service is reconnecting. One retry is enough to ride that out.
+CATALOG_RETRY_DELAY = 1.5
+
 
 def bench_bin() -> str:
     return os.environ.get("OPENCODE_BIN", "opencode")
@@ -86,8 +90,11 @@ def select_models(
     models = []
     catalog = fetch_models()
     if not catalog:
+        time.sleep(CATALOG_RETRY_DELAY)
+        catalog = fetch_models()
+    if not catalog:
         raise SystemExit(
-            "the model catalog came back empty.\n"
+            "the model catalog came back empty twice.\n"
             "  check `opencode service status` and retry."
         )
     for m in catalog:

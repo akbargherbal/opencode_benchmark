@@ -79,8 +79,17 @@ def test_select_models_sorted(monkeypatch, make_model):
 
 def test_select_models_empty_catalog_is_an_error(monkeypatch):
     monkeypatch.setattr(c, "fetch_models", lambda: [])
+    monkeypatch.setattr(c, "CATALOG_RETRY_DELAY", 0)
     with pytest.raises(SystemExit):
         c.select_models()
+
+
+def test_select_models_recovers_from_a_transient_empty_catalog(monkeypatch, make_model):
+    answers = iter([[], [make_model()]])
+    monkeypatch.setattr(c, "fetch_models", lambda: next(answers))
+    monkeypatch.setattr(c, "CATALOG_RETRY_DELAY", 0)
+
+    assert [m["id"] for m in c.select_models()] == ["deepseek-v4.1-flash-free"]
 
 
 # --------------------------------------------------------------------------
