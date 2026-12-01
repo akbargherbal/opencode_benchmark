@@ -191,6 +191,14 @@ def test_load_task_can_suppress_skill_announcement(make_task):
     assert task["_prompt_with_skills"] == "# Do it\n"
 
 
+def test_load_task_dedupes_a_skill_declared_twice(make_task):
+    directory = make_task(skill="---\nname: frontend\n---\n", task_json={"skills": ["skill"]})
+    task = c.load_task(str(directory))
+
+    assert task["skills"] == [str((directory / "skill").resolve())]
+    assert task["_prompt_with_skills"].count("`frontend`") == 1
+
+
 def test_load_task_resolves_declared_relative_skill(make_task):
     directory = make_task(task_json={"skills": ["../external-skill"]})
     external = directory.parent / "external-skill"

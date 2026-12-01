@@ -221,7 +221,8 @@ def load_task(task: str) -> dict:
         path = path.resolve()
         if not (path / "SKILL.md").is_file():
             raise SystemExit(f"skill missing SKILL.md: {path}")
-        resolved.append(str(path))
+        if str(path) not in resolved:
+            resolved.append(str(path))
     cfg["skills"] = resolved
 
     cfg["_dir"] = directory
