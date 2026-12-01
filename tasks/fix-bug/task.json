@@ -1,0 +1,15 @@
+{
+  "name": "fix-bug",
+  "timeout_seconds": 300,
+  "agent": "build",
+  "allow_external": false,
+  "git_init": true,
+  "skills": [],
+  "grade": {
+    "command": ["python3", "-m", "unittest", "-v", "test_calc"],
+    "timeout_seconds": 60,
+    "copy": [
+      { "from": "grader/test_calc.py", "to": "test_calc.py" }
+    ]
+  }
+}

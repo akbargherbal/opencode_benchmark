@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Run one task across many OpenCode models, one at a time by default.
+
+    python bench/run.py fix-bug
+    python bench/run.py fix-bug --models deepseek,gemini --thinking high
+    python bench/run.py fix-bug --scope all --include-paid --jobs 2
+
+Default selection is every free, tool-capable `opencode/*` chat model, run in
+sequence so the shared background service stays responsive for normal use.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+
+import common as c
+
+
+# --------------------------------------------------------------------------
+# CLI
+# --------------------------------------------------------------------------
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Benchmark OpenCode models on a task, each in an isolated workspace.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=__doc__,
+    )
+    parser.add_argument("task", nargs="?", help="task name under bench/tasks, or a path")
+
+    selection = parser.add_argument_group("model selection (default: free only)")
+    selection.add_argument("--models", default="", help="comma-separated substrings, e.g. 'deepseek,gemini'")
+    selection.add_argument("--provider", default="", help="comma-separated provider IDs, e.g. 'opencode,google'")
+    selection.add_argument(
+        "--scope",
+        choices=["opencode", "all"],
+        default="opencode",
+        help="'opencode' limits to the opencode provider (default)",
+    )
+    selection.add_argument("--include-paid", action="store_true", help="include models that cost money")
+    selection.add_argument(
+        "--thinking",
+        choices=["last", "max", "xhigh", "high", "medium", "low", "minimal", "none"],
+        default=None,
+        help="thinking level to request; 'last' = highest each model offers (default)",
+    )
+    selection.add_argument("--limit", type=int, default=0, help="stop after N models")
+
+    run_group = parser.add_argument_group("run control")
+    run_group.add_argument(
+        "--jobs",
+        type=int,
+        default=1,
+        help="concurrent runs; default 1 (sequential, keeps the service responsive)",
+    )
+    run_group.add_argument("--timeout", type=int, help="per-run timeout in seconds (overrides task.json)")
+    run_group.add_argument("--agent", help="agent to run (overrides task.json)")
+    run_group.add_argument("--tag", default="", help="suffix for the run directory name")
+    run_group.add_argument("--run-id", help="explicit run directory name")
+    run_group.add_argument("--no-grade", action="store_true", help="skip the grader command")
+    run_group.add_argument("--list-models", action="store_true", help="print the resolved matrix and exit")
+    run_group.add_argument("--dry-run", action="store_true", help="prepare workspaces but do not call models")
+    return parser.parse_args(argv)
+
+
+# --------------------------------------------------------------------------
+# one run
+# --------------------------------------------------------------------------
+
+
+def run_one(task: dict, model: dict, variant: str | None, run_dir: Path) -> dict:
+    spec = c.model_spec(model, variant)
+    name = c.display_name(model)
+    model_dir = run_dir / c.slug(model, variant)
+    workspace = c.prepare_workspace(model_dir, task)
+
+    title = f"{task['name']} | {name} | {variant or 'default'}"
+    events_path = model_dir / "events.jsonl"
+    stderr_path = model_dir / "stderr.log"
+
+    cmd = [
+        c.bench_bin(),
+        "run",
+        task["_prompt_with_skills"],
+        "--model",
+        spec,
+        "--agent",
+        task["agent"],
+        "--title",
+        title,
+        "--format",
+        "json",
+        "--auto",
+        "--archived",
+    ]
+
+    # OpenCode resolves the session location from PWD, not from the process
+    # cwd. Without this the model would be handed the parent project instead of
+    # its own workspace.
+    env = dict(os.environ)
+    env["PWD"] = str(workspace)
+    env.setdefault("OPENCODE_LOG_LEVEL", "warning")
+
+    code, duration, timed_out = c.run_streaming(
+        cmd, workspace, events_path, stderr_path, task["timeout_seconds"], env=env
+    )
+
+    result = {
+        "model": name,
+        "spec": spec,
+        "variant": variant or "default",
+        "title": title,
+        "session_id": c.parse_session_id(events_path),
+        "exit_code": code,
+        "duration_s": duration,
+        "timed_out": timed_out,
+        "workspace": str(workspace),
+        "events": str(events_path),
+        "stderr": str(stderr_path),
+        "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "grade": None,
+    }
+
+    # Snapshot what the model changed before the grader runs and adds its own files.
+    files_changed = c.changed_files(workspace)
+
+    if task.get("grade") and not timed_out:
+        result["grade"] = c.grade(task, workspace)
+
+    result["files_changed"] = files_changed
+    (model_dir / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+    return result
+
+
+def status_line(result: dict) -> str:
+    if result["timed_out"]:
+        return "TIMEOUT"
+    grade = result.get("grade")
+    if grade is not None:
+        return "PASS" if grade["passed"] else "FAIL"
+    return "ok" if result["exit_code"] == 0 else f"exit {result['exit_code']}"
+
+
+# --------------------------------------------------------------------------
+# main
+# --------------------------------------------------------------------------
+
+
+def main(argv=None) -> int:
+    args = parse_args(argv)
+    if not args.task and not args.list_models:
+        print("error: a task is required (or pass --list-models)", file=sys.stderr)
+        return 2
+
+    task = c.load_task(args.task) if args.task else None
+    thinking = args.thinking or (task.get("thinking") if task else None) or "last"
+
+    patterns = [p for p in args.models.split(",") if p.strip()]
+    if not patterns and task:
+        patterns = list(task.get("models") or [])
+    providers = [p for p in args.provider.split(",") if p.strip()]
+
+    models = c.select_models(
+        scope=args.scope,
+        free_only=not args.include_paid,
+        patterns=patterns,
+        providers=providers,
+    )
+    if args.limit:
+        models = models[: args.limit]
+    if not models:
+        print("no models matched the filter", file=sys.stderr)
+        return 2
+
+    plan = [(m, c.pick_variant(m, thinking)) for m in models]
+
+    slugs = [c.slug(m, v) for m, v in plan]
+    duplicates = sorted({s for s in slugs if slugs.count(s) > 1})
+    if duplicates:
+        print(f"duplicate workspace names, refusing to run: {duplicates}", file=sys.stderr)
+        return 2
+
+    if args.list_models:
+        print(f"thinking  {thinking}")
+        print()
+        print(f"{'model':<40} {'variant':<9} {'context':>9}  workspace dir")
+        print("-" * 110)
+        for model, variant in plan:
+            ctx = (model.get("limit") or {}).get("context", "?")
+            print(f"{c.display_name(model):<40} {variant or 'default':<9} {ctx:>9}  {c.slug(model, variant)}")
+        print(f"\n{len(plan)} model(s), price: {'free' if not args.include_paid else 'free + paid'}")
+        return 0
+
+    if args.timeout:
+        task["timeout_seconds"] = args.timeout
+    if args.agent:
+        task["agent"] = args.agent
+    if args.no_grade:
+        task.pop("grade", None)
+
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    if args.run_id:
+        run_id = args.run_id
+    else:
+        base = f"{stamp}-{task['name']}" + (f"-{args.tag}" if args.tag else "")
+        run_id = base
+        suffix = 2
+        while (c.RUNS_DIR / run_id).exists():
+            run_id = f"{base}-{suffix}"
+            suffix += 1
+    run_dir = c.RUNS_DIR / run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    version = c.call([c.bench_bin(), "--version"]).stdout.strip()
+    manifest = {
+        "run_id": run_id,
+        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "opencode": version,
+        "cwd": str(Path.cwd()),
+        "argv": argv if argv is not None else sys.argv[1:],
+        "task": c.public_task({**task, "prompt": task["_prompt_with_skills"]}),
+        "timeout_seconds": task["timeout_seconds"],
+        "thinking": thinking,
+        "models": [
+            {
+                "model": c.display_name(m),
+                "spec": c.model_spec(m, v),
+                "variant": v or "default",
+                "dir": c.slug(m, v),
+                "free": c.is_free(m),
+            }
+            for m, v in plan
+        ],
+    }
+    (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+    print(f"task      {task['name']}  ({task['_dir']})")
+    if task["skills"]:
+        names = ", ".join(c.skill_name(Path(s)) for s in task["skills"])
+        print(f"skill     {names}")
+    print(
+        f"thinking  {thinking}  |  models {len(plan)}  |  "
+        f"timeout {task['timeout_seconds']}s  |  jobs {args.jobs}"
+    )
+    print(f"run dir   {run_dir}")
+    print()
+
+    if args.dry_run:
+        for model, variant in plan:
+            model_dir = run_dir / c.slug(model, variant)
+            c.prepare_workspace(model_dir, task)
+            print(f"  {c.model_spec(model, variant)}  ->  {model_dir / 'workspace'}")
+        print("\ndry run: workspaces prepared, no models were called")
+        return 0
+
+    results: list[dict] = []
+    started = time.time()
+
+    if args.jobs <= 1:
+        for index, (model, variant) in enumerate(plan, 1):
+            label = c.display_name(model)
+            print(f"[{index:>2}/{len(plan)}] {label} ... ", end="", flush=True)
+            result = run_one(task, model, variant, run_dir)
+            results.append(result)
+            print(f"{status_line(result):<8} {result['duration_s']:>7.1f}s  {result['variant']}")
+    else:
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            futures = {
+                pool.submit(run_one, task, model, variant, run_dir): (model, variant)
+                for model, variant in plan
+            }
+            for future in as_completed(futures):
+                model, _ = futures[future]
+                result = future.result()
+                results.append(result)
+                print(f"{status_line(result):<8} {result['duration_s']:>7.1f}s  {c.display_name(model)}")
+
+    elapsed = time.time() - started
+    (run_dir / "summary.json").write_text(json.dumps(results, indent=2) + "\n")
+    print(f"\nfinished in {elapsed:.1f}s")
+    print(f"report:  python bench/report.py {run_id}")
+
+    crashed = [r for r in results if r["timed_out"] or r["exit_code"] != 0]
+    return 1 if crashed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
