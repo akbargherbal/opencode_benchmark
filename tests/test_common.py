@@ -199,6 +199,39 @@ def test_load_task_dedupes_a_skill_declared_twice(make_task):
     assert task["_prompt_with_skills"].count("`frontend`") == 1
 
 
+def test_load_task_accepts_a_plural_skills_folder(make_task):
+    directory = make_task()
+    for name in ("frontend", "backend"):
+        bundle = directory / "skills" / name
+        bundle.mkdir(parents=True)
+        (bundle / "SKILL.md").write_text(f"---\nname: {name}\n---\n")
+
+    task = c.load_task(str(directory))
+
+    assert len(task["skills"]) == 2
+    assert "`frontend`" in task["_prompt_with_skills"]
+    assert "`backend`" in task["_prompt_with_skills"]
+
+
+def test_load_task_rejects_an_empty_skills_folder(make_task):
+    directory = make_task()
+    (directory / "skills").mkdir()
+    (directory / "skills" / "not-a-skill").mkdir()
+
+    with pytest.raises(SystemExit):
+        c.load_task(str(directory))
+
+
+def test_load_task_prefers_singular_skill_folder(make_task):
+    directory = make_task(skill="---\nname: frontend\n---\n")
+    other = directory / "skills" / "backend"
+    other.mkdir(parents=True)
+    (other / "SKILL.md").write_text("---\nname: backend\n---\n")
+
+    task = c.load_task(str(directory))
+    assert [c.skill_name(Path(p)) for p in task["skills"]] == ["frontend"]
+
+
 def test_load_task_resolves_declared_relative_skill(make_task):
     directory = make_task(task_json={"skills": ["../external-skill"]})
     external = directory.parent / "external-skill"

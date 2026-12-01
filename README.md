@@ -24,7 +24,7 @@ python bench/new.py frontend
 bench/tasks/frontend/
   task.md      <- the assignment, sent verbatim to every model
   task.json    <- thinking level, timeout, optional grader
-  skill/       <- THE SKILL GOES HERE (must contain SKILL.md)
+  skill/       <- THE SKILL GOES HERE (singular, must contain SKILL.md)
   seed/        <- optional starting files for the workspace
   grader/      <- optional pristine tests, restored before grading
 ```
@@ -39,13 +39,29 @@ cp -r ~/.config/opencode/skills/frontend bench/tasks/frontend/skill
 python bench/new.py frontend --skill ~/.config/opencode/skills/frontend
 ```
 
-The harness copies it into every workspace as
-`.opencode/skills/<name>/`, where `<name>` is the `name:` field in `SKILL.md`
-(or the folder name if there is no frontmatter). A one-line note naming the
-skill is prepended to the prompt, identically for every model.
+Two layouts are accepted inside the task directory:
 
-If a task has no `skill/` folder, it runs as a plain prompt benchmark — useful
-for comparing raw model ability with no skill at all.
+```
+skill/SKILL.md              # one skill (what new.py creates)
+skills/<name>/SKILL.md      # several skills, one folder each
+```
+
+Three different `skill` paths appear in this harness, which is worth keeping
+straight:
+
+| path | who writes it |
+|---|---|
+| `tasks/<task>/skill/` | you, singular, one skill |
+| `tasks/<task>/skills/<name>/` | you, plural, if there are several |
+| `<workspace>/.opencode/skills/<name>/` | the harness, for every run |
+
+You never create the third one. The harness copies each skill into every
+workspace at OpenCode's normal discovery path, where `<name>` is the `name:`
+field in `SKILL.md` (or the folder name if there is no frontmatter). A one-line
+note naming the skill is prepended to the prompt, identically for every model.
+
+If a task has no `skill/` or `skills/` folder, it runs as a plain prompt
+benchmark — useful for comparing raw model ability with no skill at all.
 
 ## 3. Set the parameters
 

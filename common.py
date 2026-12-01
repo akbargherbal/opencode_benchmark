@@ -207,11 +207,22 @@ def load_task(task: str) -> dict:
     cfg.setdefault("models", [])
     cfg.setdefault("announce_skill", True)
 
-    # Skills are declared explicitly, or picked up from a `skill/` folder that
-    # contains SKILL.md (the drop-in convention).
+    # Skills are declared explicitly, or picked up from the task directory:
+    #   skill/SKILL.md          one skill
+    #   skills/<name>/SKILL.md  several skills
     declared = list(cfg.get("skills") or [])
     if (directory / "skill" / "SKILL.md").is_file():
         declared.append("skill")
+    elif (directory / "skills").is_dir():
+        bundles = sorted(
+            p for p in (directory / "skills").iterdir() if (p / "SKILL.md").is_file()
+        )
+        if not bundles:
+            raise SystemExit(
+                f"{directory / 'skills'} exists but holds no skill folders.\n"
+                "  expected skills/<name>/SKILL.md, or a single skill/SKILL.md"
+            )
+        declared.extend(str(p.relative_to(directory)) for p in bundles)
 
     resolved = []
     for entry in declared:
