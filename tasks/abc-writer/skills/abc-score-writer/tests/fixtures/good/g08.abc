@@ -1,0 +1,282 @@
+X:1
+T:
+M:4/4
+L:1/32
+Q:1/4=108
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:D#m
+% intro
+V: Vocal
+Z4|
+V: Ins
+Z|d24e8|f16z4e4d4f4|e8c8G8e8|
+V: Vocal
+Z4|
+V: Ins
+d8d16z4c2B2|d24d4e4|f16z4e4d4f4|e8c8e8c8|
+V: Vocal
+Z2|
+V: Ins
+d12A4f4e4e4d2e2|d32|
+% verse
+V: Vocal
+D4A8A4A4A4A4G4|A2z2G4F4F4E4F4E4D2z2|F4E4E8z16|
+V: Ins
+Z3|
+V: Vocal
+M:3/4
+z12E4E4F4|
+V: Ins
+M:3/4
+Z|
+V: Vocal
+M:4/4
+G8G4A4G4F2z6F4|E4F2E2D4D4C4B,4C4D4|E4E4D24-|D32-|
+V: Ins
+M:4/4
+Z4|
+V: Vocal
+M:1/8
+D4-|
+V: Ins
+M:1/8
+Z|
+% interlude
+V: Vocal
+M:4/4
+D4z24z4|Z3|
+V: Ins
+M:4/4
+z4a4z4a4b4g4a4z4|z4a4z4a4b4g4a4f4|e4d4c4d4e4z4c'8|z4e4z4e4f4d4e4c4|
+V: Vocal
+Z2|
+V: Ins
+z4e4z4e4f4d4e4c4|d4d4z4c4d4z12|
+% verse
+V: Vocal
+d4a8a4a8a4g4|a8g4f4f4e4e4d4|f4f4e8z16|z4e4e4f4g8g4f4|
+V: Ins
+Z4|
+V: Vocal
+f4e2z6e4d4e4d4d4|
+V: Ins
+Z|
+V: Vocal
+M:2/4
+c4B2c2d4e4|
+V: Ins
+M:2/4
+Z|
+V: Vocal
+M:4/4
+e4d4z24|d4a8a4a6a2a4a4|g4a8g4f4e4d4d4|g4g4f4e2z16z2|
+V: Ins
+M:4/4
+Z4|
+V: Vocal
+z4e4e4f4g8g4f4|f4e4e4e4e4d4c4d4|c4B2c2d4f4e4d4d2z6|z4A4A4A4A4z8A4|
+V: Ins
+Z4|
+V: Vocal
+A4A8A8d8c4|c4B4B4A4B4B2z8z2|
+V: Ins
+Z|z24z4a4|
+V: Vocal
+M:2/4
+Z|
+V: Ins
+M:2/4
+b6a6f4|
+V: Vocal
+M:4/4
+z4G4G4A4c12e4|
+V: Ins
+M:4/4
+Z|
+V: Vocal
+M:2/4
+e4d4c4c4|
+V: Ins
+M:2/4
+Z|
+V: Vocal
+M:4/4
+z4d4c4B4c4c4B4B4|A4z24z4|d4d8e4f8f4e4|d4z8d4d4f4g4a4|
+V: Ins
+M:4/4
+Z|z8F4E4D4d4e4c4|Z2|
+V: Vocal
+b4a4a2z2g4z16|z4e4e4f4e4d2e6d4|c4e8d4c4B2z6B4|
+V: Ins
+Z3|
+V: Vocal
+M:2/4
+c8e4e4|
+V: Ins
+M:2/4
+Z|
+V: Vocal
+M:4/4
+d32|
+V: Ins
+M:4/4
+Z|
+% chorus
+V: Vocal
+z4f8e4e4d4d4c4|d8A8A8F8|G8B4A4A4G4z4c4-|c4e8d4d4c4c4d4|
+V: Ins
+Z4|
+V: Vocal
+e8c4B4d8c4B4|c4d4c4B4A4z8A4|f8f4e4d4d8e4|e4d4d4A4A8z4B4|
+V: Ins
+Z4|
+V: Vocal
+A4G2G6B4A4G4z4G4|e8e4d4c4c8d4|d4c4c4B4z4B4B4B4|c8e8g4f4f4e4|
+V: Ins
+Z4|
+V: Vocal
+e4d24z4|
+V: Ins
+Z|
+% interlude
+V: Vocal
+Z4|
+V: Ins
+z4A2A2f2A2e2A2f2A2e4d4c4|d12c4d16|z4A2A2f2A2e2A2f2A2e4d4c4|e12d4c16|
+V: Vocal
+Z3|z24z4d4|
+V: Ins
+z4c2c2e2c2d2c2e2c2d4c4B4|z4c2c2e4d4e4d4c4B4|z4d24z4|c2d2e2f2e2f2g2a2b2a2b2c'2d'4z4|
+% verse
+V: Vocal
+a8a4a8a4a2z2g4|a8g4f8e4e4d4|d4f4g8z16|z4e4e4f4g8g4f4|
+V: Ins
+Z4|
+V: Vocal
+M:2/4
+e4d4d4e4|
+V: Ins
+M:2/4
+Z|
+V: Vocal
+M:4/4
+e4d4c4c4c4d4e4e4|d8z12d4d4e4|f4f8e4e4d4f4e4|e4z8d4c4B4c4d4|
+V: Ins
+M:4/4
+Z4|
+V: Vocal
+c4B8z16e4|e8f4g8b8b4|
+V: Ins
+Z2|
+V: Vocal
+M:2/4
+c'4b4b4a4|
+V: Ins
+M:2/4
+Z|
+V: Vocal
+M:4/4
+g4e8e4d8e4d4|
+V: Ins
+M:4/4
+Z|
+V: Vocal
+M:2/4
+d8z8|
+V: Ins
+M:2/4
+Z|
+% pre-chorus
+V: Vocal
+M:4/4
+A4A8A4A8A8|A4A8A8d4c4c4|B4A8A4c4B4z8|
+V: Ins
+M:4/4
+Z2|z24z4f2a2|
+V: Vocal
+M:2/4
+Z|
+V: Ins
+M:2/4
+b6a6f4|
+V: Vocal
+M:4/4
+z4e4e4e4e8d4c4|d4e4d4c2z6b8b4|
+V: Ins
+M:4/4
+e4z24z4|Z|
+V: Vocal
+M:2/4
+c'4b4b4a4|
+V: Ins
+M:2/4
+Z|
+V: Vocal
+M:4/4
+a16d'12A4-|
+V: Ins
+M:4/4
+Z|
+% chorus
+V: Vocal
+A4f8e4e4d4d4c4|d8A8A8F8|G8B4A4A4G4z4c4-|c4e8e4d4c4c4d4|
+V: Ins
+Z4|
+V: Vocal
+M:2/4
+e8d4c4|
+V: Ins
+M:2/4
+Z|
+V: Vocal
+M:4/4
+d8c4B4c4d4c4B4|
+V: Ins
+M:4/4
+Z|
+V: Vocal
+M:2/4
+A4z8A4|
+V: Ins
+M:2/4
+Z|
+V: Vocal
+M:4/4
+f8f4e4d4d8e4|e4d4d4A4A8z4f4|g6b6a4a4g8G4|e8e4d4c4c8d4|
+V: Ins
+M:4/4
+Z4|
+V: Vocal
+M:2/4
+d4c4c4B4|
+V: Ins
+M:2/4
+Z|
+V: Vocal
+M:4/4
+c'8b8c'8e'4e'4|d'4d'24z4|
+V: Ins
+M:4/4
+Z2|
+% outro
+V: Vocal
+Z4|
+V: Ins
+z4A2A2G4A4B4G4A8|Z|z24B4c4|e8e8f4d4e8|
+V: Vocal
+Z|
+V: Ins
+Z|
+V: Vocal
+M:5/8
+Z|
+V: Ins
+M:5/8
+f8z12|
+V: Vocal
+M:4/4
+z4b8b4c'8e'4e'4|d'32|Z2|
+V: Ins
+M:4/4
+Z4|

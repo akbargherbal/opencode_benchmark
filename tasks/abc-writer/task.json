@@ -1,0 +1,10 @@
+{
+  "name": "abc-writer",
+  "thinking": "high",
+  "timeout_seconds": 1800,
+  "agent": "build",
+  "allow_external": false,
+  "git_init": true,
+  "skills": [],
+  "grade": null
+}

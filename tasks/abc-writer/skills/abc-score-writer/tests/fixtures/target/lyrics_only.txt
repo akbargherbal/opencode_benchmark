@@ -1,0 +1,208 @@
+[Intro | single clean guitar | close-mic'd, plate reverb, short decay]
+غَدَا طَاوِيًا يُعَارِضُ الرِّيحَ هَافِيًا
+يَخُوتُ بِأَذْنَابِ الشِّعَابِ وَيُعْسِلُ...
+
+[Verse 1 | deep mournful vocals | muted guitar and low strings]
+غَدَا طَاوِيًا يُعَارِضُ الرِّيحَ هَافِيًا
+يَخُوتُ بِأَذْنَابِ الشِّعَابِ وَيُعْسِلُ...
+فَلَمَّا لَوَاهُ الْقُوتُ مِنْ حَيْثُ أَمَّهُ
+دَعَا فَأَجَابَتْهُ نَظَائِرُ نُحَّلُ...
+مُهَلَّلَةٌ شِيبُ الْوُجُوهِ كَأَنَّهَا
+قِدَاحٌ بِأَيْدِي يَاسِرٍ تَتَقَلْقَلُ...
+أَوِ الْخَشْرَمُ الْمَبْعُوثُ حَثْحَثَ دَبْرَهُ
+مَحَابِيضُ أَرْدَاهُنَّ سَامٍ مُعَسِّلُ...
+مُهَرَّتَةٌ فُوهٌ كَأَنَّ شُدُوقَهَا
+شُقُوقُ الْعِصِيِّ كَالِحَاتٌ وَبُسَّلُ...
+
+[Chorus | raw emotional vocals | guitars and strings rise — Hijaz]
+فَضَجَّ وَضَجَّتْ بِالْبَرَاحِ كَأَنَّهَا
+وَإِيَّاهُ نُوحٌ فَوْقَ عَلْيَاءَ ثُكَّلُ...
+وَأَغْضَى وَأَغْضَتْ وَاتَّسَى وَاتَّسَتْ بِهِ
+مَرَامِيلُ عَزَّاهَا وَعَزَّتْهُ مُرْمِلُ...
+شَكَا وَشَكَتْ ثُمَّ ارْعَوَى بَعْدُ وَارْعَوَتْ
+وَلَلصَّبْرُ إِنْ لَمْ يَنْفَعِ الشَّكْوُ أَجْمَلُ...
+
+[Verse 2]
+وَفَاءَ وَفَاءَتْ بَادِرَاتٍ وَكُلُّهَا
+عَلَى نَكَظٍ مِمَّا يُكَاتِمُ مُجْمِلُ...
+
+[Chorus]
+فَضَجَّ وَضَجَّتْ بِالْبَرَاحِ كَأَنَّهَا
+وَإِيَّاهُ نُوحٌ فَوْقَ عَلْيَاءَ ثُكَّلُ...
+وَأَغْضَى وَأَغْضَتْ وَاتَّسَى وَاتَّسَتْ بِهِ
+مَرَامِيلُ عَزَّاهَا وَعَزَّتْهُ مُرْمِلُ...
+شَكَا وَشَكَتْ ثُمَّ ارْعَوَى بَعْدُ وَارْعَوَتْ
+وَلَلصَّبْرُ إِنْ لَمْ يَنْفَعِ الشَّكْوُ أَجْمَلُ...
+
+[Outro | deep male vocals | clean electric guitar]
+وَفَاءَ وَفَاءَتْ بَادِرَاتٍ وَكُلُّهَا
+عَلَى نَكَظٍ مِمَّا يُكَاتِمُ مُجْمِلُ...
+
+[End]
+
+SCORE 1:
+X:1
+T:
+M:2/4
+L:1/16
+Q:1/4=74
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Dm
+V: Vocal
+"Dm"z8|"Dm"z8|"Dm"z8|"Dm"z8|
+"Dm"z4D2D2|"Dm"A2A4z2|"Dm"A2G2F2F2|"Gm"A2G2G4|
+"Gm"z3G"C"G2G2|"C"G2c2B2B2|"F"B2A2zGF2|"Dm"F2D2z4|
+"Dm"z8|"Dm"z8|"Dm"z8|"Dm"z8|
+"Dm"z3Ad2e2|
+"Dm"d2d2d2dd|"Dm"d2cB"Gm7"dcBd|"C"ccz6|"C"z3cc2ed|
+"C"d2e2cccB|"F"ccBAzGB2|"Dm"BAAz4z|"Dm"z3Ad2de|
+"Dm"fed2fedd|"Dm"ddddgagf|"C"edcz4z|"C"z3ce2ed|
+"Bb"ddc2BBdc|"Am"BcBAc2BA|"Dm"Az6z|"Dm"z3Ad2de|
+"Dm"fdeffeef|"Dm"fe2ddccf|"C"e2z6|"C"z3ee2dc|
+"C"c2de2fed|"Bb"ddc2d2ed|"Dm"dz6z|"Dm"z3AAd2e|
+"Dm"d2d2f2da-|"Dm"agfaggfe|"C"ez6z|"C"z3ee2ge|
+"Bb"e2edd2cd-|"Am7"dc2Bc2BA|"Dm"Az6z|"Dm"zAf2feed|
+"Dm"d2d2zde2|"Dm"dd2cd2fe-|"C"edccz3d|"C"e2ee2edd|
+"Bb"edcc2Bd2|"Gm"c2zdf2ff|"Am"e8|"Am"a3Af2fe|
+"Dm"f2f2f2eg-|"Dm"gf2ed2fe-|"C"e2z6|"C"z3cde2d|
+"C"e2d2c2cd-|"C"de2dcd2e|"Dm"d2z6|"Dm"z3Af2fe|
+"Dm"f2f2f2eg-|"Dm"gf2ed2de-|"Dm"e2z6|"C"z6ze|
+"C"e2ge"Bb"e2ed|"Bb"d2cd-"Gm"dc2B|"Gm"c2BAAz3|"Dm"z8|
+"Dm"zAf2fed2|"Dm"d2d2e2da|"Dm"aggfaggz|"C"z8|
+"C"zce2edcc-|"Bb"cc2d2cB2|"Gm"d2c2c2BA|"Dm"A6d2|
+"Dm"f4fegf|"Dm"edz2f2df-|"Dm"fedde2fe|"C"ecz6|
+"C"zcc2cde2|
+M:1/4
+"Bb"f2ed|
+M:2/4
+"Gm"cBBzf2fe|"A"e8|"A"a3Af2fe|
+"Dm"g2f2f2eg-|"Dm"gf2ed2de-|"C"e2z6|"C"z3cde2d|
+"C"d2d2c2cd-|"C"de2dcd2e|"Dm"d2z6|"Dm"z3Af2fe|
+"Dm"g2f2f2eg-|"Dm"gf2ed2ee-|"Dm"e2z6|"C"z3ee2ge|
+"Bb"e2d2d2cd-|"Gm"dc2Bc2cB|"Dm"Az6z|"Dm"zAf2fed2|
+"Dm"d2d2feda-|"Dm"aggfaggz|"C"z8|"C"zce2edcc-|
+"Bb"cccdccB2|"Gm"d2B2c2BA|"Dm"A4d2d2|"Dm"a8|
+"Dm"zgbagfg2|"C"feez3dc|"C"z4zcc2|"C"c'8|
+"C"zbd'c'bab2|"Dm"a8|"Dm"f4zede|"Bb"f4dcfd|
+"C"ccz2edcf-|"Am"fe2cd2ee|"Am"ee2cd2ee|"Dm"dcdz4c|
+"Bb"f2dd"Gm"ccB2|"C"d2ccc2B2|"C"B2B2B2A2-|"Dm"A6z2|
+"Dm"z8|"Dm"z8|
+V: Ins
+Z|z4D2E2|Az6z|z4E2F2|
+Z4|
+Z3|z6DE|
+FGABAD3|z2def2de|f2deg2fe|d8|
+z2Az4z|
+Z4|
+Z4|
+Z4|
+Z2|z2fde^cBc|d3z4z|
+Z2|z4efgf|ez6z|
+Z2|z2defgbc'|d'z6z|
+Z2|z4efgf|ez6z|
+Z2|z2defefg|dz6z|
+Z4|
+Z4|
+Z4|
+Z4|
+Z4|
+Z2|z4zBBA|Adefgabc'|
+az6z|Z2|zcececef|
+ez6z|Z3|
+Z4|
+Z|
+M:1/4
+Z|
+M:2/4
+Z3|
+Z2|z4efgf|ez6z|
+Z4|
+Z2|z2Gcefgf|ez6z|
+Z2|z2efgabc'|az6z|
+Z2|zcececef|ez6z|
+Z4|
+Z4|
+Z4|
+Z4|
+Z4|
+Z2|
+
+SCORE 2:
+X:1
+T:
+M:4/4
+L:1/16
+Q:1/4=93
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Dm
+V: Vocal
+"Dm"z16|"Gm"A,2A,2A,4B,4A,4|"Bb"B,4A,2C2A,4B,4|"A5"A,2C2A,CA,2A,2z6|
+"Dm"D4D4E2D2C4|"Gm"F4F2E2D4C4|"Bb"G2F2EDD2z8|"A5"z16|
+"Dm"D2D2D4C4D4|"Dm"C4D4D4C4|"Bb"D4D4C4z4|"A5"E2D2E4z8|
+"Dm"G2G2G4F4G4|"Gm"A2G2G4G4F4|"Gm"G4F4E4z4|"A5"B2A2A4z8|
+"Dm"F2F2F4E4D4|"Dm"E4E4D4F4|"Bb"G4G4F4E4|"A5"G4F2E2z8|
+"Dm"G2G2G4F4E4|"Gm"F2G2G4A4G4|"Gm"B4A4F4z4|"A5"G2F2A4z8|
+"Dm"D2D2E2F2G4E4|"Dm"E4E4F4G4|"Bb"F4G4G2A2z4|"A5"G4F2E2z8|
+"Dm"F4F4G4A4|"Gm"G2A2A4A4G4|"Gm"B4A4G4z4|"A5"F2G2A4z8|
+"Dm"G2G2G4F4G4|"Dm"A4A4G4F4|"Bb"G4F4G4A4|"A5"A4F2EEz8|
+"Dm"A2A2A4G4F4|"Gm"A2A2d4A4B4|"Gm"A4d8d4|"A5"B2A2A4z8|
+"Dm"G2G2G4F2G2G4|"Dm"A4B4A4G4|"Bb"G4A4d8|"A5"B2A2G4z8|
+"Dm"d2d2d4c4d4|"Gm"B2B2d4B4A4|"Gm"A4B4d4d4|"A5"d2c2d4z8|
+"Dm"A2A2A4G4A4|"Gm"B4B4A4B4|"Bb"A4d2d2B4z4|"A5"B2A2G4z8|
+"Dm"d2d2d4c4B4|"Gm"B4B4d4B4|"Bb"A2A2B4A4z4|"A5"B2A2A4z8|
+"Dm"A2A2A4B2A2G4|"Gm"A4B4B4A4|"Bb"B2B2A4d4z4|"A5"F2E2E4z8|
+"Dm"d2d2_e2e2c4d4|"Gm"B4A4B4A4|"Bb"G2A2A4B4z4|"A5"B2A2A4z8|
+"Dm"A2A2A4B4A4|"Gm"B4d4c4B4|"Bb"A2A2A4B4B4|"A5"A2G2E4z8|
+"Dm"d2d2c2d2e4d4|"Gm"B4B4A4B4|"Bb"G2G2A4B4z4|"A5"_E2D2D4z8|
+"Dm"z16|"Dm"z16|"Bb"z16|"A5"z16|
+"Dm"z16|"Dm"z16|"Bb"z16|"A5"z16|
+"Dm"z16|"Dm"z16|"Bb"z16|"A5"z16|
+"Dm"z16|"Dm"z16|"Bb"z16|"A5"z16|
+"Dm"D2D2D4E2F2E4|"Dm"F4F4E4D4|"Bb"G4E4F4z4|"A5"G2F2E4z8|
+"Dm"A2A2A4G4A4|"Gm"B4A4A4G4|"Gm"A4G4F4z4|"A5"F2G2A4z8|
+"Dm"A2A2A4G4A4|"Gm"B4B4A4B4|"Bb"A4d2d2B4z4|"A5"B2A2G4z8|
+"Dm"d2d2d4c4B4|"Gm"B4B4d4B4|"Bb"A2A2B4A4z4|"A5"B2A2A4z8|
+"Dm"A2A2A4B2A2G4|"Gm"A4B4B4A4|"Bb"B2B2A4d4z4|"A5"F2E2E4z8|
+"Dm"d2d2_e2e2c4d4|"Gm"B4A4B4A4|"Bb"G2A2A4B4z4|"A5"B2A2A4z8|
+"Dm"A2A2A4B4A4|"Gm"B4d4c4B4|"Bb"A2A2A4B4B4|"A5"A2G2E4z8|
+"Dm"d2d2c2d2e4d4|"Gm"B4B4A4B4|"Bb"G2G2A4B4z4|"A5"_E2D2D4z8|
+"Dm"A,2A,2A,4B,4A,4|"Gm"A,4B,4B,4C4|"Bb"B,4A,4C4z4|"A5"C2A,2A,4z8|
+"Dm"D2D2D4E2D2D4|"Gm"F4F4E4D4|"Bb"D4E4F4z4|"Dm"_E2D2D4z8|
+"Dm"z16|"Gm"z16|"Bb"z16|"Dm"z16|
+V: Ins
+A4B2A2G8|Z|D16|
+Z2|D16|Z|
+z4D4F4E4|
+Z|D16|Z|z8A8|
+Z|D16|Z|z8A8|
+Z|D16|Z|z8A8|
+Z|D16|Z|z8A8|
+Z|D16|Z|z8A8|
+Z|D16|Z|z8A8|
+Z|D16|Z|z8A8|
+Z|D16|Z|z8A8|
+Z|D16|Z|z8A8|
+Z|D16|Z|z8A8|
+D,2D,2D,2D,2D,2D,2D,2D,2|Z|G,8F,8|z8A8|
+D,2D,2D,2D,2D,2D,2D,2D,2|Z|G,8F,8|z8A8|
+D,2D,2D,2D,2D,2D,2D,2D,2|Z|G,8F,8|z8A8|
+D,2D,2D,2D,2D,2D,2D,2D,2|Z|G,8F,8|z8A8|
+D,2D,2D,2D,2D,2D,2D,2D,2|Z|G,8F,8|z8A8|
+D,2D,2D,2D,2D,2D,2D,2D,2|Z|G,8F,8|z8D8|
+D2F2G2A2B4A4|D2F2G2A2B4d4|d2f2g2a2b4a4|d2f2g2a2b4d'4|
+A4B2A2G8|A4B2A2F8|a4b2a2g8|A8G4F4|
+D,2D,2D,2D,2D,2D,2D,2D,2|D,2D,2D,2D,2D,2D,2D,2D,2|G,8F,8|D16|
+D2F2G2A2B4A4|D2F2G2A2B4d4|d2f2g2a2b4a4|z8A8|
+Z|D16|Z|z8A8|
+Z|D16|Z|z8A8|
+D,2D,2D,2D,2D,2D,2D,2D,2|Z|G,8F,8|z8A8|
+D,2D,2D,2D,2D,2D,2D,2D,2|Z|G,8F,8|z8A8|
+D,2D,2D,2D,2D,2D,2D,2D,2|Z|G,8F,8|z8A8|
+D,2D,2D,2D,2D,2D,2D,2D,2|Z|G,8F,8|z8A8|
+D,2D,2D,2D,2D,2D,2D,2D,2|Z|G,8F,8|z8A8|
+D,2D,2D,2D,2D,2D,2D,2D,2|Z|G,8F,8|z8D8|
+Z|D16|Z|z8A8|
+Z|D16|Z|z8D8|
+D2F2G2A2B4A4|D2F2G2A2B4d4|Z|D16|

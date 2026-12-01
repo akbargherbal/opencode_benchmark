@@ -1,0 +1,98 @@
+X:1
+T:
+M:2/4
+L:1/32
+Q:1/4=72
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Dm
+% intro
+V: Vocal
+"Dm"F6G2F4_E4|"Dm"D4_E2G6F4|"Eb"_E4F2G2F4G2A2|"Eb"G2_E6z8|
+"Gm"F6G4F6|"Gm"F4B4A4G4|"C"F4G6F2_E4|"C"F2A6z8|
+V: Ins
+Z4|
+Z3|z12A4|
+% verse
+V: Vocal
+"Dm"F6G2F4_E4|"Dm"D4_E2G6F4|"Eb"_E4F2G2F4G2A2|"Eb"G2_E6z8|
+"Gm"F6G4F6|"Gm"F4B4A4G4|"C"F4G6F2_E4|"C"F2A6z8|
+"Bb"A4B4A8|"Bb"G4A6B2G4|"F"F4_E2F2G4A4|"F"G2G6z8|
+"Dm"A2B6A8|"Dm"A2c2B3A3G6|"Eb"F6_E4F2G4|"Eb"F2A6z8|
+"Gm"G6A2G8|"Gm"F6B4c2c4|"C"B4A4G2A2B4|"C"A2G6z8|
+"Bb"G6A6G4|"Bb"G4G4F2A6|"F"F2_E4F4G2F4|"F"G2A6z8|
+"Dm"B4c6B6|"Dm"A2B2A2G2A8|"Eb"B4c4d2c4B2|"Eb"A2G6z8|
+"Gm"B6c4B6|"Gm"B4F4_E2F2G4|"C"F4_E2D2_E4F4|"C"G2A6z8|
+"Bb"F4G4F8|"Bb"_E6B2A2G2F4|"F"G2A2B4A4G4|"F"F2_E6z8|
+"Dm"F2G6F8|"Dm"F4A2G3F3_E4|"Eb"D4C4D2_E2F4|"Eb"_E2D6z8|
+V: Ins
+Z4|
+Z3|z12A4|
+Z4|
+Z3|z12A4|
+Z4|
+Z3|z12A4|
+Z4|
+Z3|z12A4|
+Z4|
+Z3|z12A4|
+% interlude
+V: Vocal
+"Dm"z16|
+V: Ins
+D4_E4F4_E4|
+% chorus
+V: Vocal
+"Dm"d4_e2f6g4|"Dm"a2f2g2f4_e6|"Eb"d2_e2f4g2a2b4|"Eb"c'2g6z8|
+"Gm"b6a6g4|"Gm"f4g6a2b4|"C"a2g2f6_e6|"C"f2a6z8|
+V: Ins
+Z4|
+Z3|z12A4|
+% interlude
+V: Vocal
+"Dm"z16|
+V: Ins
+A4B4A4G4|
+% verse
+V: Vocal
+"Dm"F4G6F6|"Dm"_E2A2B3A3G6|"Eb"F4_E2F2G4A4|"Eb"F2_E6z8|
+"Gm"F6G4F6|"Gm"F6A4G2G4|"C"A2B2c4B4A4|"C"G2A6z8|
+"Bb"A4B4A8|"Bb"G4F4_E2_E6|"F"F4G4F2G2A4|"F"B2G6z8|
+"Dm"A2B6A8|"Dm"A2_E2F2G2A8|"Eb"G2F4_E4G2A4|"Eb"B2A6z8|
+"Gm"G2A2G4F8|"Gm"c4B4c4d4|"C"c4B4c2B4A2|"C"B2G6z8|
+"Bb"G6A6G4|"Bb"G6G2A4B4|"F"A4G2F2G4F4|"F"G2A6z8|
+"Dm"B4c6B6|"Dm"A4F2G6A4|"Eb"G2F2F4G4A4|"Eb"F2_E6z8|
+"Gm"B6c4B6|"Gm"B2A4G4F3_E3|"C"F4G4A2G2F4|"C"_E2D6z8|
+V: Ins
+Z4|
+Z3|z12A4|
+Z4|
+Z3|z12A4|
+Z4|
+Z3|z12A4|
+Z4|
+Z3|z12A4|
+% interlude
+V: Vocal
+"Dm"z16|
+V: Ins
+F4_E4D8|
+% chorus
+V: Vocal
+"Dm"d4_e2f6g4|"Dm"a2f2g2f4_e6|"Eb"d2_e2f4g2a2b4|"Eb"c'2g6z8|
+"Gm"b6a6g4|"Gm"f4g6a2b4|"C"a2g2f6_e6|"C"f2a6z8|
+V: Ins
+Z4|
+Z3|z12A4|
+% interlude
+V: Vocal
+"Dm"z16|
+V: Ins
+D8_E4D4|
+% outro
+V: Vocal
+"Dm"B4c6B6|"Dm"A4F2G6A4|"Eb"G2F2F4G4A4|"Eb"F2_E6z8|
+"Gm"B6c4B6|"Gm"B2A4G4F3_E3|"C"F4G4A2G2F4|"Dm"_E2D6z8|
+V: Ins
+Z4|
+Z3|z12A4|

@@ -1,0 +1,371 @@
+{
+  "style": {
+    "raw": "classical arabic, melismatic, tarab, symphonic metal, Maqam Kurd, mood: \"somber, night dread\", 76 BPM",
+    "tags": [
+      "classical arabic",
+      "melismatic",
+      "tarab",
+      "symphonic metal",
+      "Maqam Kurd",
+      "mood: \"somber",
+      "night dread\"",
+      "76 BPM"
+    ],
+    "maqam": "Kurd",
+    "mood": "somber, night dread",
+    "tempo_hint": 76,
+    "vocal_tags": [
+      "melismatic",
+      "tarab"
+    ],
+    "instrument_tags": [
+      "symphonic metal"
+    ],
+    "mood_tags": [
+      "somber",
+      "night dread"
+    ],
+    "suggested_key": "Dm",
+    "vocal_forward": false,
+    "tempo_default": 76,
+    "meter_default": "2/4"
+  },
+  "sections": [
+    {
+      "index": 0,
+      "name": "Intro",
+      "key": "intro",
+      "kind": "intro",
+      "cues": "single clean guitar | close-mic'd, plate reverb, short decay",
+      "lines": [],
+      "couplets": 0,
+      "syllables": 0,
+      "est_bars": 4,
+      "instrumental_before": 0,
+      "instrumental_after": 0,
+      "line_count": 0,
+      "bayts": 0
+    },
+    {
+      "index": 1,
+      "name": "Verse 1",
+      "key": "verse_1",
+      "kind": "verse",
+      "cues": "dark brooding vocals | muted rhythmic guitars and heavy bass",
+      "lines": [
+        "verse_1.L1",
+        "verse_1.L2"
+      ],
+      "couplets": 1,
+      "syllables": 28,
+      "est_bars": 8,
+      "instrumental_before": 0,
+      "instrumental_after": 0,
+      "line_count": 2,
+      "bayts": 1
+    },
+    {
+      "index": 2,
+      "name": "Interlude",
+      "key": "interlude",
+      "kind": "interlude",
+      "cues": "guitar answers the qafla",
+      "lines": [],
+      "couplets": 0,
+      "syllables": 0,
+      "est_bars": 2,
+      "instrumental_before": 0,
+      "instrumental_after": 0,
+      "line_count": 0,
+      "bayts": 0
+    },
+    {
+      "index": 3,
+      "name": "Chorus",
+      "key": "chorus",
+      "kind": "chorus",
+      "cues": "anguished powerful vocals | heavy orchestral swell and distorted guitars — Kurd",
+      "lines": [
+        "chorus.L1",
+        "chorus.L2"
+      ],
+      "couplets": 1,
+      "syllables": 29,
+      "est_bars": 8,
+      "instrumental_before": 0,
+      "instrumental_after": 0,
+      "line_count": 2,
+      "bayts": 1
+    },
+    {
+      "index": 4,
+      "name": "Outro",
+      "key": "outro",
+      "kind": "outro",
+      "cues": "deep male vocals | clean electric guitar",
+      "lines": [
+        "outro.L1",
+        "outro.L2"
+      ],
+      "couplets": 1,
+      "syllables": 28,
+      "est_bars": 8,
+      "instrumental_before": 0,
+      "instrumental_after": 0,
+      "line_count": 2,
+      "bayts": 1
+    }
+  ],
+  "lines": [
+    {
+      "id": "verse_1.L1",
+      "section": "verse_1",
+      "section_name": "Verse 1",
+      "index": 1,
+      "text": "اعْتَضْتُ مِنْ وَجْهِ خِلِّي بَعْدَ فُرْقَتِهِ كَأْسًا",
+      "syllables": [
+        "اعْ",
+        "تَضْ",
+        "تُ",
+        "مِنْ",
+        "وَجْ",
+        "هِ",
+        "خِ",
+        "لِّي",
+        "بَعْ",
+        "دَ",
+        "فُرْ",
+        "قَ",
+        "تِ",
+        "هِ",
+        "كَأْ",
+        "سًا"
+      ],
+      "count": 16,
+      "letters": 25,
+      "estimated": false,
+      "ellipsis": false,
+      "role": "sadr",
+      "bayt": 1,
+      "est_bars": 4
+    },
+    {
+      "id": "verse_1.L2",
+      "section": "verse_1",
+      "section_name": "Verse 1",
+      "index": 2,
+      "text": "يُجَرَّعُ مِنْهَا مَا أُجَرَّعُهُ",
+      "syllables": [
+        "يُ",
+        "جَ",
+        "رَّ",
+        "عُ",
+        "مِنْ",
+        "هَا",
+        "مَا",
+        "أُ",
+        "جَ",
+        "رَّ",
+        "عُ",
+        "هُ"
+      ],
+      "count": 12,
+      "letters": 15,
+      "estimated": false,
+      "ellipsis": true,
+      "role": "ajuz",
+      "bayt": 1,
+      "est_bars": 4
+    },
+    {
+      "id": "chorus.L1",
+      "section": "chorus",
+      "section_name": "Chorus",
+      "index": 1,
+      "text": "مَا كُنْتُ أَحْسَبُ أَنَّ الدَّهْرَ يَفْجَعُنِي بِهِ",
+      "syllables": [
+        "مَا",
+        "كُنْ",
+        "تُ",
+        "أَحْ",
+        "سَ",
+        "بُ",
+        "أَ",
+        "نَّ",
+        "الدَّهْ",
+        "رَ",
+        "يَفْ",
+        "جَ",
+        "عُ",
+        "نِي",
+        "بِ",
+        "هِ"
+      ],
+      "count": 16,
+      "letters": 24,
+      "estimated": false,
+      "ellipsis": false,
+      "role": "sadr",
+      "bayt": 1,
+      "est_bars": 4
+    },
+    {
+      "id": "chorus.L2",
+      "section": "chorus",
+      "section_name": "Chorus",
+      "index": 2,
+      "text": "وَلَا أَنَّ بِي الْأَيَّامَ تَفْجَعُهُ",
+      "syllables": [
+        "وَ",
+        "لَا",
+        "أَ",
+        "نَّ",
+        "بِي",
+        "الْ",
+        "أَ",
+        "يَّ",
+        "امَ",
+        "تَفْ",
+        "جَ",
+        "عُ",
+        "هُ"
+      ],
+      "count": 13,
+      "letters": 18,
+      "estimated": false,
+      "ellipsis": true,
+      "role": "ajuz",
+      "bayt": 1,
+      "est_bars": 4
+    },
+    {
+      "id": "outro.L1",
+      "section": "outro",
+      "section_name": "Outro",
+      "index": 1,
+      "text": "قَدْ كُنْتُ مِنْ رَيْبِ دَهْرِي جَازِعًا فَرِقًا",
+      "syllables": [
+        "قَدْ",
+        "كُنْ",
+        "تُ",
+        "مِنْ",
+        "رَيْ",
+        "بِ",
+        "دَهْ",
+        "رِي",
+        "جَ",
+        "ازِ",
+        "عًا",
+        "فَ",
+        "رِ",
+        "قًا"
+      ],
+      "count": 14,
+      "letters": 23,
+      "estimated": false,
+      "ellipsis": false,
+      "role": "sadr",
+      "bayt": 1,
+      "est_bars": 4
+    },
+    {
+      "id": "outro.L2",
+      "section": "outro",
+      "section_name": "Outro",
+      "index": 2,
+      "text": "فَلَمْ أُوَقَّ ٱلَّذِي قَدْ كُنْتُ أَجْزَعُهُ",
+      "syllables": [
+        "فَ",
+        "لَمْ",
+        "أُ",
+        "وَ",
+        "قَّ",
+        "ٱلَّ",
+        "ذِي",
+        "قَدْ",
+        "كُنْ",
+        "تُ",
+        "أَجْ",
+        "زَ",
+        "عُ",
+        "هُ"
+      ],
+      "count": 14,
+      "letters": 20,
+      "estimated": false,
+      "ellipsis": true,
+      "role": "ajuz",
+      "bayt": 1,
+      "est_bars": 4
+    }
+  ],
+  "totals": {
+    "lines": 6,
+    "bayts": 3,
+    "syllables": 85,
+    "letters": 125,
+    "est_bars": 30,
+    "sections": 5,
+    "estimated_lines": 0
+  },
+  "duration": {
+    "letters": 125,
+    "cap_seconds": 46.38,
+    "cap_minutes": 0.77,
+    "cap_bars": 28,
+    "p95_seconds": 150.17,
+    "p95_minutes": 2.5,
+    "p95_bars": 96,
+    "p95_quantile": 0.95,
+    "tempo": 76,
+    "meter": "2/4",
+    "seconds_per_letter": 0.371,
+    "source": "arabmaqamrock: natural cap 0.371 s/letter (maximum); p95 upper bound 111.1 + 0.3126*N",
+    "fit": "auto",
+    "skeleton_bars_before": 30,
+    "skeleton_bars": 30,
+    "trimmed": 0,
+    "over": 0,
+    "bars_delta": 2
+  },
+  "reference": {
+    "tempo_p50": 93.0,
+    "bars_per_song_p50": 149.0,
+    "vocal_span_p50": 14.0,
+    "onsets_per_beat_p50": 1.1731,
+    "rest_ratio_p50": 0.4471,
+    "chorus_lift_p50": 1.0,
+    "section_lengths_p50": {
+      "intro": 17.0,
+      "verse": 16.0,
+      "chorus": 16.0,
+      "interlude": 16.0,
+      "bridge": 9.0,
+      "outro": 11.0,
+      "pre-chorus": 8.0
+    },
+    "top_forms": [
+      "intro verse chorus interlude verse chorus outro",
+      "intro verse chorus interlude verse chorus interlude verse chorus",
+      "intro verse chorus interlude verse chorus interlude verse chorus outro",
+      "intro verse chorus interlude verse chorus"
+    ]
+  },
+  "target_reference": {
+    "form": {
+      "bridge": 9,
+      "chorus": 24,
+      "chorus_2": 42,
+      "intro": 17,
+      "verse": 40
+    },
+    "status": "measured",
+    "n": 1,
+    "source": [
+      "goldfish_lora_2-4_74bpm.abc",
+      "hog_lora_2-4_75bpm.abc",
+      "shellfish_lora_4-4_77bpm.abc",
+      "vulture_lora_2-4_70bpm.abc"
+    ]
+  }
+}

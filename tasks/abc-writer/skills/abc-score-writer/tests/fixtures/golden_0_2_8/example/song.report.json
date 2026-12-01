@@ -1,0 +1,239 @@
+{
+  "abc_bytes": 859,
+  "alignment": {
+    "bars_with_syl": 24,
+    "lines_total": 6,
+    "missing_lines": [],
+    "partial_lines": [],
+    "syllables_used": 85,
+    "vocal_bars": 24
+  },
+  "auto_breath": [
+    {
+      "bar": 4,
+      "beats": 0.25,
+      "required": 1.0,
+      "section": "verse_1"
+    },
+    {
+      "bar": 4,
+      "beats": 0.25,
+      "required": 1.0,
+      "section": "chorus"
+    },
+    {
+      "bar": 4,
+      "beats": 0.25,
+      "required": 1.0,
+      "section": "outro"
+    }
+  ],
+  "bars": 30,
+  "duration": {
+    "bars_delta": 2,
+    "cap_bars": 28,
+    "cap_minutes": 0.77,
+    "cap_seconds": 46.38,
+    "fit": "auto",
+    "letters": 125,
+    "meter": "2/4",
+    "over": 0,
+    "p95_bars": 96,
+    "p95_minutes": 2.5,
+    "p95_quantile": 0.95,
+    "p95_seconds": 150.17,
+    "seconds_per_letter": 0.371,
+    "skeleton_bars": 30,
+    "skeleton_bars_before": 30,
+    "source": "arabmaqamrock: natural cap 0.371 s/letter (maximum); p95 upper bound 111.1 + 0.3126*N",
+    "tempo": 76,
+    "trimmed": 0
+  },
+  "errors": [],
+  "fill_bytes": 1351,
+  "fill_to_abc_ratio": 1.573,
+  "ins_notes": 42,
+  "line_map": [
+    {
+      "bars": 4,
+      "bayt": 1,
+      "cadence_degree": "b3",
+      "cadence_pc": 3,
+      "end_bar": 8,
+      "end_pitch": 65,
+      "end_rest": 1.0,
+      "kind": "verse",
+      "lead_rest": 0.0,
+      "line": "verse_1.L1",
+      "lyric_count": 16,
+      "median": 62,
+      "melisma": 1.31,
+      "notes": 21,
+      "role": "sadr",
+      "section": "verse_1",
+      "start_bar": 5
+    },
+    {
+      "bars": 4,
+      "bayt": 1,
+      "cadence_degree": "5",
+      "cadence_pc": 7,
+      "end_bar": 12,
+      "end_pitch": 69,
+      "end_rest": 1.0,
+      "kind": "verse",
+      "lead_rest": 0.0,
+      "line": "verse_1.L2",
+      "lyric_count": 12,
+      "median": 75,
+      "melisma": 1.5,
+      "notes": 18,
+      "role": "ajuz",
+      "section": "verse_1",
+      "start_bar": 9
+    },
+    {
+      "bars": 4,
+      "bayt": 1,
+      "cadence_degree": "4",
+      "cadence_pc": 5,
+      "end_bar": 18,
+      "end_pitch": 67,
+      "end_rest": 1.0,
+      "kind": "chorus",
+      "lead_rest": 0.0,
+      "line": "chorus.L1",
+      "lyric_count": 16,
+      "median": 69,
+      "melisma": 1.25,
+      "notes": 20,
+      "role": "sadr",
+      "section": "chorus",
+      "start_bar": 15
+    },
+    {
+      "bars": 4,
+      "bayt": 1,
+      "cadence_degree": "5",
+      "cadence_pc": 7,
+      "end_bar": 22,
+      "end_pitch": 69,
+      "end_rest": 1.0,
+      "kind": "chorus",
+      "lead_rest": 0.0,
+      "line": "chorus.L2",
+      "lyric_count": 13,
+      "median": 71,
+      "melisma": 1.38,
+      "notes": 18,
+      "role": "ajuz",
+      "section": "chorus",
+      "start_bar": 19
+    },
+    {
+      "bars": 4,
+      "bayt": 1,
+      "cadence_degree": "5",
+      "cadence_pc": 7,
+      "end_bar": 26,
+      "end_pitch": 69,
+      "end_rest": 1.0,
+      "kind": "outro",
+      "lead_rest": 0.0,
+      "line": "outro.L1",
+      "lyric_count": 14,
+      "median": 65,
+      "melisma": 1.36,
+      "notes": 19,
+      "role": "sadr",
+      "section": "outro",
+      "start_bar": 23
+    },
+    {
+      "bars": 4,
+      "bayt": 1,
+      "cadence_degree": "1",
+      "cadence_pc": 0,
+      "end_bar": 30,
+      "end_pitch": 62,
+      "end_rest": 1.0,
+      "kind": "outro",
+      "lead_rest": 0.0,
+      "line": "outro.L2",
+      "lyric_count": 14,
+      "median": 63,
+      "melisma": 1.36,
+      "notes": 19,
+      "role": "ajuz",
+      "section": "outro",
+      "start_bar": 27
+    }
+  ],
+  "melisma_rate": 1.3529411764705883,
+  "meta": {
+    "flag_exceptions": [],
+    "grid": "1/32",
+    "intake_targets": {},
+    "key": "Dm",
+    "maqam": "kurd",
+    "meter": "2/4",
+    "targets": {
+      "call_response": 0.69,
+      "chorus_lift": 0,
+      "maqam_fit": 0.8,
+      "max_phrase_seconds": 12,
+      "vocal_span": 24
+    },
+    "tempo": 76
+  },
+  "ok": true,
+  "sections": [
+    {
+      "bars": 4,
+      "id": "intro",
+      "kind": "intro",
+      "meter": "2/4",
+      "same_as": null,
+      "start_bar": 1
+    },
+    {
+      "bars": 8,
+      "id": "verse_1",
+      "kind": "verse",
+      "meter": "2/4",
+      "same_as": null,
+      "start_bar": 5
+    },
+    {
+      "bars": 2,
+      "id": "interlude",
+      "kind": "interlude",
+      "meter": "2/4",
+      "same_as": null,
+      "start_bar": 13
+    },
+    {
+      "bars": 8,
+      "id": "chorus",
+      "kind": "chorus",
+      "meter": "2/4",
+      "same_as": null,
+      "start_bar": 15
+    },
+    {
+      "bars": 8,
+      "id": "outro",
+      "kind": "outro",
+      "meter": "2/4",
+      "same_as": null,
+      "start_bar": 23
+    }
+  ],
+  "syllables": 85,
+  "vocal_notes": 115,
+  "vocal_range": [
+    60,
+    75
+  ],
+  "warnings": []
+}

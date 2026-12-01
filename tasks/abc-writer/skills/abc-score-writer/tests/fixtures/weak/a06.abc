@@ -1,0 +1,94 @@
+X:1
+T:
+M:2/4
+L:1/16
+Q:1/4=73
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Dm
+% intro
+V: Vocal
+"Dm"z8|"Dm"z8|"Gm"CD2_E2C2D|"Gm"_E3F2_E2D|
+"C"C2D_E2F2_E|"C"G4z4|"F"F3GF_E2F|"F"GA2G2F3|
+"Bb"_E2F2_EG3|"Bb"A4z4|"Am"z8|"Am"z8|
+V: Ins
+C2D2_E2C2|D2_E2F4|
+Z3|z4_E2D2|
+Z3|z4G2F2|
+F2_E2D2C2|_E4D4|
+% verse
+V: Vocal
+"Dm"CD2_E2C2D|"Dm"_E3F2_E2D|"Gm"C2D_E2F2_E|"Gm"G4z4|
+"C"F3GF_E2F|"C"GA2G2F3|"F"_E2F2_EG3|"F"A4z4|
+"Bb"FGAG2A3|"Bb"BA3GF3|"Am"G2A3GF2|"Am"_E4z4|
+"Am7"G3ABAG2|"Am7"F3GA3B|"Asus4"A3GF2_E2|"Asus4"D4z4|
+"Dm"_EF2G3F_E|"Dm"FGA3G3|"Gm"F3G2AF2|"Gm"G4z4|
+"C"F2GA3G2|"C"F2GA3BA|"F"G2F2G2FG|"F"A4z4|
+"Bb"GA3BAB2|"Bb"c2BA2G3|"Am"A3BAB3|"Am"A4z4|
+"Am7"Bc3BA2A|"Am7"GAGF3G2|"Asus4"F_E2F3_E2|"Asus4"D2_EDz4|
+V: Ins
+Z3|z4F2_E2|
+Z4|
+Z3|z4A2G2|
+Z4|
+Z3|z4_ED_E2|
+Z4|
+Z3|z4B2A2|
+Z3|z4F_ED2|
+% interlude
+V: Vocal
+"Dm"z8|"Dm"z8|
+V: Ins
+A2B2A2G2|F2_E2D4|
+% chorus
+V: Vocal
+"Dm"DA2cd3_e|"Dm"fgf3_e2d|"Gm"c2B2c2d2|"Gm"_e2f_ez4|
+"C"A2dc2d_e2|"C"f3d2cBc|"F"B2AB3cB|"F"A2BAz4|
+"Eb"C2G3B2c|"Eb"d_e3f3d|"Am"cdc_eBA3|"Am"G2AGz4|
+"Am7"A2d2cd_e2|"Am7"fgg2f_ed2|"Asus4"c3B3cB|"Asus4"A2BAz4|
+"Dm"DA2cd2_e2|"Dm"f2g3f_ef|"Gm"g2a2g3f|"Gm"g2agz4|
+"C"A3d2cd_e|"C"fg3a2b2|"F"a3gf2cA|"F"D2_EDz4|
+"Eb"z8|"Eb"z8|
+V: Ins
+Z3|z4c2d2|
+Z4|
+Z3|z4A2B2|
+Z4|
+Z3|z4BAG2|
+Z4|
+c2d2c2B2|A2G2F4|
+% verse
+V: Vocal
+"Dm"C2D_E3F2|"Dm"G2F3_ED2|"Gm"_E2FG2F_ED|"Gm"_E4z4|
+"C"G2A2GF3|"C"G2ABA2G2|"F"F2G3F2G|"F"A4z4|
+"Bb"A3BAG3|"Bb"A2B2c2B2|"Am"A2G2A2F_E|"Am"G4z4|
+"Am7"BcB3A3|"Am7"Bc2d2c3|"Asus4"BAB3AG2|"Asus4"A4z4|
+"Dm"cd3c2B2|"Dm"cd2_e2dc2|"Gm"B2cd2c3|"Gm"_e4z4|
+"C"f_ed2c2d2|"C"c3B2AB2|"F"c3Bc2B2|"F"A4z4|
+"Bb"d_ef3_e2d|"Bb"f3g3fd|"Am"_ef2_e3d2|"Am"_e4z4|
+"Am7"f3_ed3c|"Am7"B3A2G2A|"Asus4"Bc3d2cB|"Asus4"A4z4|
+"Dm"AA2BAG3|"Dm"F2G2A3B|"Gm"A2GFG3F|"Gm"_E4z4|
+"C"FGF2_ED3|"C"_EF3_E3D|"F"CD_E2F3_E|"F"D2_EDz4|
+V: Ins
+Z3|z4_E2F2|
+Z4|
+Z3|z4GF_E2|
+Z4|
+Z3|z4d2c2|
+Z4|
+Z3|z4A2G2|
+Z4|
+Z3|z4F2_E2|
+Z4|
+% interlude
+V: Vocal
+"Dm"z8|"Dm"z8|
+V: Ins
+G2F2_E2D2|C4D4|
+% outro
+V: Vocal
+"Dm"AA2BAG3|"Dm"F2G2A3B|"Gm"A2GFG3F|"Gm"_E4z4|
+"C"FGF2_ED3|"C"_EF3_E3D|"F"CD_E2F3_E|"F"D2_EDz4|
+V: Ins
+Z3|z4_E2D2|
+Z3|z4_EDD,2|
